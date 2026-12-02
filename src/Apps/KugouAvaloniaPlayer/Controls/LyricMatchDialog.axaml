@@ -6,7 +6,7 @@
              xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
              x:Class="KugouAvaloniaPlayer.Controls.LyricMatchDialog"
              x:DataType="vm:LyricMatchDialogViewModel">
-    <Border Padding="20" Background="{DynamicResource SukiBackground}" CornerRadius="18">
+    <Border Padding="20" Background="{DynamicResource SukiBackground}" CornerRadius="0">
         <Grid RowDefinitions="Auto,*,Auto" MinWidth="440" MaxWidth="600">
             <TextBlock Text="{Binding Title}" FontSize="20" FontWeight="Bold" Margin="0,0,0,14" />
 
@@ -20,10 +20,10 @@
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                 <ListBox.ItemTemplate>
                     <DataTemplate DataType="models:SongInfo">
-                        <suki:GlassCard CornerRadius="12" IsInteractive="True"
+                        <suki:GlassCard CornerRadius="0" IsInteractive="True"
                                         Background="{DynamicResource SukiPrimaryColor0}">
                             <Grid ColumnDefinitions="52,*,Auto" ColumnSpacing="12">
-                                <Border Width="48" Height="48" CornerRadius="8" ClipToBounds="True"
+                                <Border Width="48" Height="48" CornerRadius="0" ClipToBounds="True"
                                         Background="{DynamicResource SukiPrimaryColorLow}">
                                     <Image Width="48" Height="48" Stretch="UniformToFill"
                                            asyncImageLoader:ImageLoader.Source="{Binding Cover}" />

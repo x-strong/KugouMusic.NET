@@ -4,7 +4,7 @@ using Avalonia.Media;
 
 namespace KugouAvaloniaPlayer.Controls;
 
-/// <summary>A rounded settings group that draws hairline dividers between its visible rows.</summary>
+/// <summary>A square-cornered settings group that draws hairline dividers between its visible rows.</summary>
 public sealed class SettingsCard : StackPanel
 {
     public static readonly StyledProperty<IBrush?> CardBackgroundProperty =
@@ -14,7 +14,7 @@ public sealed class SettingsCard : StackPanel
     public static readonly StyledProperty<IBrush?> DividerBrushProperty =
         AvaloniaProperty.Register<SettingsCard, IBrush?>(nameof(DividerBrush));
     public static readonly StyledProperty<double> CornerRadiusProperty =
-        AvaloniaProperty.Register<SettingsCard, double>(nameof(CornerRadius), 12);
+        AvaloniaProperty.Register<SettingsCard, double>(nameof(CornerRadius), 0);
     public static readonly StyledProperty<double> DividerInsetProperty =
         AvaloniaProperty.Register<SettingsCard, double>(nameof(DividerInset), 16);
 
@@ -60,7 +60,7 @@ public sealed class SettingsCard : StackPanel
             var bounds = new Rect(Bounds.Size);
             var pen = owner.CardBorderBrush is { } border ? new Pen(border) : null;
             if (owner.CardBackground != null || pen != null)
-                context.DrawRectangle(owner.CardBackground, pen, new RoundedRect(bounds.Deflate(0.5), owner.CornerRadius));
+                context.DrawRectangle(owner.CardBackground, pen, bounds.Deflate(0.5));
             if (owner.DividerBrush is not { } divider) return;
             var inset = owner.DividerInset;
             var first = true;

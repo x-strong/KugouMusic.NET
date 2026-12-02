@@ -40,6 +40,7 @@ public partial class MainWindow : KugouWindow
     public MainWindow()
     {
         InitializeComponent();
+        SquareCorners.Attach(this);
         _baseMinWidth = MinWidth;
         _baseMinHeight = MinHeight;
         InitializeWindowChrome(TitleBar, MaximizeButton, MainGrid);

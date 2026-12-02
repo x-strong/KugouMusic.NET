@@ -10,7 +10,7 @@
             <Setter Property="Background" Value="#E50A1420" />
             <Setter Property="BorderBrush" Value="#355FA8C9" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="20" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="BoxShadow" Value="0 18 50 0 #66000000" />
         </Style>
         <Style Selector="TextBlock.PendoloSettingsLabel">
@@ -25,7 +25,7 @@
         <Style Selector="Button.PendoloSegment">
             <Setter Property="Background" Value="#14FFFFFF" />
             <Setter Property="Foreground" Value="#DDE6F5FF" />
-            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Padding" Value="12,7" />
         </Style>
         <Style Selector="Button.PendoloSegment:pointerover">
@@ -159,7 +159,7 @@
 
             <Border Width="48"
                     Height="48"
-                    CornerRadius="24"
+                    CornerRadius="0"
                     Background="Transparent">
                 <Svg Path="/Assets/gear-svgrepo-com.svg"
                      Css="path { stroke: #E6F5FF; fill: none; }"

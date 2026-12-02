@@ -127,15 +127,23 @@ public partial class SongListItemControl : UserControl
 
     private MenuFlyout EnsureMoreFlyout()
     {
-        return _moreFlyout ??= new MenuFlyout
+        if (_moreFlyout != null)
+            return _moreFlyout;
+        _moreFlyout = new MenuFlyout
         {
             Placement = PlacementMode.BottomEdgeAlignedRight
         };
+        SquareCorners.HookFlyout(_moreFlyout);
+        return _moreFlyout;
     }
 
     private MenuFlyout EnsureContextFlyout()
     {
-        return _contextFlyout ??= new MenuFlyout();
+        if (_contextFlyout != null)
+            return _contextFlyout;
+        _contextFlyout = new MenuFlyout();
+        SquareCorners.HookFlyout(_contextFlyout);
+        return _contextFlyout;
     }
 
     private void PopulateMenu(MenuFlyout flyout, bool includePlaylistSpecificItems)

@@ -2,7 +2,7 @@
     <!-- 播放页顶部按钮共用的毛玻璃材质（关闭、主题切换、写真模式）。
          Avalonia 无法对窗口内内容做背景模糊，这里用半透明白色渐变 + 上亮下暗的描边 + 顶部反光模拟玻璃质感。 -->
     <Style Selector="Border.NowPlayingGlass">
-        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="CornerRadius" Value="0" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="ClipToBounds" Value="True" />
         <Setter Property="BoxShadow" Value="0 8 24 0 #33000000" />

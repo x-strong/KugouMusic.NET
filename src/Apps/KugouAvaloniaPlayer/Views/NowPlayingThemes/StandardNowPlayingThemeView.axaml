@@ -19,7 +19,7 @@
                                       Background="Transparent"
                                       BorderBrush="Transparent"
                                       BorderThickness="0"
-                                      CornerRadius="{TemplateBinding CornerRadius}"
+                                      CornerRadius="0"
                                       ContentTemplate="{TemplateBinding ContentTemplate}"
                                       Content="{TemplateBinding Content}"
                                       Padding="{TemplateBinding Padding}"
@@ -37,7 +37,7 @@
         </Style>
         <Style Selector="Border.NowPlayingMoreFlyoutCard">
             <Setter Property="Background" Value="#F0222227" />
-            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Padding" Value="14" />
             <Setter Property="BorderBrush" Value="#24FFFFFF" />
             <Setter Property="BorderThickness" Value="1" />
@@ -47,11 +47,11 @@
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
             <Setter Property="Padding" Value="10,8" />
-            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Template">
                 <ControlTemplate>
                     <Border Background="{TemplateBinding Background}"
-                            CornerRadius="{TemplateBinding CornerRadius}"
+                            CornerRadius="0"
                             Padding="{TemplateBinding Padding}">
                         <ContentPresenter Content="{TemplateBinding Content}"
                                           ContentTemplate="{TemplateBinding ContentTemplate}"
@@ -70,7 +70,7 @@
         <Style Selector="Border.NowPlayingMoreMenuAction">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Padding" Value="10,8" />
-            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="CornerRadius" Value="0" />
         </Style>
         <Style Selector="Border.NowPlayingMoreMenuAction:pointerover">
             <Setter Property="Background" Value="#18FFFFFF" />
@@ -91,11 +91,11 @@
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
             <Setter Property="Padding" Value="10,7" />
-            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Template">
                 <ControlTemplate>
                     <Border Background="{TemplateBinding Background}"
-                            CornerRadius="{TemplateBinding CornerRadius}"
+                            CornerRadius="0"
                             Padding="{TemplateBinding Padding}">
                         <ContentPresenter Content="{TemplateBinding Content}"
                                           ContentTemplate="{TemplateBinding ContentTemplate}"
@@ -208,7 +208,7 @@
                     </TranslateTransform.Transitions>
                 </TranslateTransform>
             </StackPanel.RenderTransform>
-            <suki:GlassCard CornerRadius="20" Padding="0" Width="320" Height="320" MinWidth="220"
+            <suki:GlassCard CornerRadius="0" Padding="0" Width="320" Height="320" MinWidth="220"
                             MinHeight="220" MaxWidth="350" MaxHeight="350">
                 <Image behaviors:LocalArtworkImageBehavior.Source="{Binding Player.DisplayedPlayingSong.Cover}"
                        behaviors:LocalArtworkImageBehavior.DecodePixelWidth="512"

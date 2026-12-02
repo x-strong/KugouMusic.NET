@@ -47,7 +47,7 @@
         <Style Selector="ListBoxItem">
             <Setter Property="Padding" Value="0" />
             <Setter Property="Margin" Value="0,1" />
-            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="IsHitTestVisible" Value="True" />
@@ -55,7 +55,7 @@
                 <ControlTemplate>
                     <Panel>
                         <Border Name="BgLayer"
-                                CornerRadius="10"
+                                CornerRadius="0"
                                 Background="Transparent">
                             <Border.Transitions>
                                 <Transitions>
@@ -118,7 +118,7 @@
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Padding" Value="5" />
-            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Transitions">
                 <Transitions>
@@ -128,13 +128,13 @@
         </Style>
         <Style Selector="Button.QueueAction:pointerover /template/ ContentPresenter">
             <Setter Property="Background" Value="{StaticResource AccentLight}" />
-            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="CornerRadius" Value="0" />
         </Style>
 
         <!-- 删除按钮特殊悬停色 -->
         <Style Selector="Button.QueueDanger:pointerover /template/ ContentPresenter">
             <Setter Property="Background" Value="{StaticResource DangerHover}" />
-            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="CornerRadius" Value="0" />
         </Style>
 
         <!-- 正在播放文字高亮 -->
@@ -147,13 +147,13 @@
         <Style Selector="Button.HeaderAction">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Padding" Value="6" />
             <Setter Property="Cursor" Value="Hand" />
         </Style>
         <Style Selector="Button.HeaderAction:pointerover /template/ ContentPresenter">
             <Setter Property="Background" Value="{StaticResource HoverBg}" />
-            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="CornerRadius" Value="0" />
         </Style>
 
         <Style Selector="ListBox">
@@ -163,7 +163,7 @@
     </UserControl.Styles>
 
 
-    <Border CornerRadius="24"
+    <Border CornerRadius="0"
             Margin="12"
             Background="{StaticResource CardBg}"
             BoxShadow="0 0 0 1 #0F000000, 0 4 16 0 #14000000, 0 16 40 0 #0E000000">
@@ -180,7 +180,7 @@
                             VerticalAlignment="Center">
 
                     <Border Width="30" Height="30"
-                            CornerRadius="8"
+                            CornerRadius="0"
                             Background="{StaticResource AccentLight}">
                         <Svg Classes="ThemeSvgIcon"
                              Path="/Assets/FormatList.svg"
@@ -197,7 +197,7 @@
 
                     <!-- 数量徽章 -->
                     <Border Background="{StaticResource BadgeBg}"
-                            CornerRadius="20"
+                            CornerRadius="0"
                             Padding="7,2"
                             VerticalAlignment="Center">
                         <TextBlock Text="{Binding Player.DisplayPlaybackQueueCount}"
@@ -280,7 +280,7 @@
                                    Margin="4,0,6,0">
 
                                 <Border Width="24" Height="24"
-                                        CornerRadius="12"
+                                        CornerRadius="0"
                                         Background="{DynamicResource SukiAccentColor75}"
                                         IsVisible="{Binding IsPlaying}">
                                     <Svg Classes="ThemeSvgIcon"

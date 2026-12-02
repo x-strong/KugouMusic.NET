@@ -39,7 +39,7 @@
                         VerticalAlignment="Bottom"
                         Margin="20,0,20,16"
                         Padding="16,0"
-                        CornerRadius="18"
+                        CornerRadius="0"
                         Classes.hidden="{Binding NowPlaying.IsOpen}"
                         Height="72"
                         IsOpaque="{Binding IsMiniPlayerOpaque, FallbackValue=True}">
@@ -59,7 +59,7 @@
                             IsVisible="{Binding Player.HasDisplayPlaybackQueue}"
                             VerticalAlignment="Center">
                         <Grid ColumnDefinitions="Auto, Auto">
-                            <Border CornerRadius="10"
+                            <Border CornerRadius="0"
                                     ClipToBounds="True"
                                     Width="48"
                                     Height="48">

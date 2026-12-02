@@ -19,7 +19,7 @@
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
             <Setter Property="Template">
                 <ControlTemplate>
-                    <Border Background="{TemplateBinding Background}" CornerRadius="10"
+                    <Border Background="{TemplateBinding Background}" CornerRadius="0"
                             Padding="{TemplateBinding Padding}">
                         <Border.Transitions>
                             <Transitions>

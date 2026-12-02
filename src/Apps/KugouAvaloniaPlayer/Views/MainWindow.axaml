@@ -25,7 +25,7 @@
             <Setter Property="Padding" Value="6,4" />
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Foreground" Value="{DynamicResource SukiLowText}" />
             <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -36,7 +36,7 @@
                     <Panel Background="Transparent">
                         <Border Name="OptionBackground"
                                 Background="{DynamicResource SukiPrimaryColorLow}"
-                                CornerRadius="{TemplateBinding CornerRadius}"
+                                CornerRadius="0"
                                 Opacity="0">
                             <Border.Transitions>
                                 <Transitions>
@@ -49,7 +49,7 @@
                                 Margin="0,8,0,8"
                                 HorizontalAlignment="Left"
                                 Background="{DynamicResource SukiPrimaryColor}"
-                                CornerRadius="2"
+                                CornerRadius="0"
                                 Opacity="0">
                             <Border.Transitions>
                                 <Transitions>
@@ -124,7 +124,7 @@
             <Setter Property="Margin" Value="0" />
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Foreground" Value="{DynamicResource SukiLowText}" />
             <Setter Property="FontSize" Value="12" />
@@ -137,7 +137,7 @@
                     <Panel Background="Transparent">
                         <Border Name="HeaderBackground"
                                 Background="{DynamicResource SukiPrimaryColorLow}"
-                                CornerRadius="{TemplateBinding CornerRadius}"
+                                CornerRadius="0"
                                 Opacity="0">
                             <Border.Transitions>
                                 <Transitions>
@@ -246,7 +246,7 @@
                 
                 <TextBox Text="{Binding SearchKeyword}"
                          PlaceholderText="输入歌曲、歌手、歌单或专辑..."
-                         CornerRadius="15"
+                         CornerRadius="0"
                          Height="34"
                          Width="260"
                          FontSize="12"
@@ -321,7 +321,7 @@
             <localControls:KugouSideMenu.HeaderContent>
                 <Border Margin="16,10,16,14"
                         Padding="8"
-                        CornerRadius="10"
+                        CornerRadius="0"
                         Background="{DynamicResource SukiPrimaryColorLow}">
                     <localControls:UserAvatarControl />
                 </Border>
@@ -436,7 +436,7 @@
                             <Border Grid.Column="0"
                                     Width="20"
                                     Height="20"
-                                    CornerRadius="4"
+                                    CornerRadius="0"
                                     VerticalAlignment="Center"
                                     Background="{DynamicResource SukiPrimaryColorLow}" />
                             <Svg Grid.Column="0"

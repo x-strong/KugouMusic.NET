@@ -15,7 +15,7 @@
                 <Border Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{TemplateBinding CornerRadius}">
+                        CornerRadius="0">
                     <Grid ClipToBounds="True">
                         <ItemsPresenter>
                             <ItemsPresenter.ItemsPanel>
@@ -38,7 +38,7 @@
                             <Border Name="PART_SeekIndicatorPanel"
                                     Width="118"
                                     Height="34"
-                                    CornerRadius="17"
+                                    CornerRadius="0"
                                     Background="#D91A1A1A"
                                     BorderBrush="#33FFFFFF"
                                     BorderThickness="1"
@@ -57,7 +57,7 @@
                                             Width="26"
                                             Height="26"
                                             Padding="0"
-                                            CornerRadius="13"
+                                            CornerRadius="0"
                                             Background="#26FFFFFF"
                                             BorderThickness="0"
                                             HorizontalAlignment="Right"

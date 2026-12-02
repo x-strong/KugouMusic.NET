@@ -41,7 +41,7 @@
             MaxHeight="720"
             Padding="22"
             Background="{DynamicResource SukiBackground}"
-            CornerRadius="18">
+            CornerRadius="0">
         <Grid RowDefinitions="Auto,Auto,*,Auto">
             <StackPanel Spacing="6"
                         Margin="0,0,0,16">
@@ -61,7 +61,7 @@
 
                 <Border Grid.Column="1"
                         Padding="12,8"
-                        CornerRadius="999"
+                        CornerRadius="0"
                         Background="{DynamicResource SukiPrimaryColorLow}">
                     <TextBlock Text="{Binding SelectedCount, StringFormat='已选 {0} 首'}"
                                Foreground="{DynamicResource SukiLowText}" />
@@ -85,7 +85,7 @@
             <Grid Row="2">
                 <Border IsVisible="{Binding !HasFilteredSongs}"
                         Padding="24"
-                        CornerRadius="16"
+                        CornerRadius="0"
                         Background="{DynamicResource SukiPrimaryColorLow}">
                     <StackPanel HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
@@ -114,7 +114,7 @@
                         <DataTemplate DataType="vm:SelectableSongItemViewModel">
                             <Border Margin="0,0,0,10"
                                     Padding="12"
-                                    CornerRadius="16"
+                                    CornerRadius="0"
                                     Background="{DynamicResource SukiPrimaryColorLow}">
                                 <Grid ColumnDefinitions="Auto,72,*,140,80"
                                       ColumnSpacing="12">
@@ -124,7 +124,7 @@
                                     <Border Grid.Column="1"
                                             Width="60"
                                             Height="60"
-                                            CornerRadius="12"
+                                            CornerRadius="0"
                                             ClipToBounds="True"
                                             Background="{DynamicResource SukiPrimaryColor0}">
                                         <Image asyncImageLoader:ImageLoader.Source="{Binding Cover}"

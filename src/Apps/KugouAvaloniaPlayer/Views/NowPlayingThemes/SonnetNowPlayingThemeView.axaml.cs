@@ -45,7 +45,6 @@ public partial class SonnetNowPlayingThemeView : UserControl
             Background = Avalonia.Media.Brushes.Black,
             BorderBrush = Avalonia.Media.Brushes.Yellow,
             BorderThickness = new Thickness(2),
-            CornerRadius = new CornerRadius(8),
             Padding = new Thickness(14, 10),
             Margin = new Thickness(20, 64, 20, 20),
             HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left,

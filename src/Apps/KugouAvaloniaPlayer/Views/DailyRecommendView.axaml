@@ -55,14 +55,14 @@
             <Setter Property="Background" Value="#26FFFFFF" />
             <Setter Property="BorderBrush" Value="#36FFFFFF" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Padding" Value="10,4" />
         </Style>
         <Style Selector="Border.daily-fm-panel">
             <Setter Property="Background" Value="{DynamicResource DailyHeroActionBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource DailyHeroActionBorderBrush}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Padding" Value="16" />
             <Setter Property="BoxShadow" Value="0 18 42 0 #30050A24" />
         </Style>
@@ -70,7 +70,7 @@
             <Setter Property="Background" Value="#18FFFFFF" />
             <Setter Property="BorderBrush" Value="#2CFFFFFF" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="Cursor" Value="Hand" />
         </Style>
@@ -81,7 +81,7 @@
             <Setter Property="Background" Value="#20FFFFFF" />
             <Setter Property="BorderBrush" Value="#36FFFFFF" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Padding" Value="9,4" />
             <Setter Property="Foreground" Value="White" />
             <Setter Property="FontSize" Value="12" />
@@ -97,7 +97,7 @@
             <Setter Property="Background" Value="#F4F1FF" />
             <Setter Property="BorderBrush" Value="#80FFFFFF" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="Cursor" Value="Hand" />
         </Style>
@@ -108,7 +108,7 @@
             <Setter Property="Background" Value="#18FFFFFF" />
             <Setter Property="BorderBrush" Value="#2CFFFFFF" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="Cursor" Value="Hand" />
         </Style>
@@ -122,7 +122,7 @@
             <Grid Grid.Row="0"
                   Height="188"
                   ClipToBounds="False">
-                <Border CornerRadius="16,16,0,0"
+                <Border CornerRadius="0"
                         ClipToBounds="True"
                         Background="{DynamicResource SukiPrimaryColorLow}">
                     <Grid>
@@ -253,15 +253,15 @@
                                       Height="75"
                                       HorizontalAlignment="Right"
                                       VerticalAlignment="Top">
-                                    <Ellipse Width="92"
-                                             Height="92"
-                                             Margin="-1,-1,0,0"
-                                             Fill="#22FFFFFF"
-                                             HorizontalAlignment="Center"
-                                             VerticalAlignment="Center" />
+                                    <Rectangle Width="92"
+                                               Height="92"
+                                               Margin="-1,-1,0,0"
+                                               Fill="#22FFFFFF"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center" />
                                     <Border Width="75"
                                             Height="75"
-                                            CornerRadius="999"
+                                            CornerRadius="0"
                                             BorderBrush="#B8FFFFFF"
                                             BorderThickness="2"
                                             ClipToBounds="True"
@@ -324,7 +324,7 @@
             <suki:GlassCard Grid.Row="1"
                             Margin="0,15,0,0"
                             Padding="22,16,22,0"
-                            CornerRadius="18">
+                            CornerRadius="0">
                 <Grid RowDefinitions="Auto,*">
                     <Grid ColumnDefinitions="*,150,80,150"
                           Margin="70,0,16,8">

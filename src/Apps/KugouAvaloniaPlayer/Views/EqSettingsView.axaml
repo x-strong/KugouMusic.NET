@@ -16,7 +16,7 @@
                         <Button Classes="Basic" Content="撤销上次修改" Command="{Binding UndoCommand}" IsEnabled="{Binding CanUndo}" Margin="0,0,8,8" />
                         <Button Classes="Basic" Content="全部归零" Command="{Binding ResetCommand}" Margin="0,0,0,8" />
                     </WrapPanel>
-                    <Border CornerRadius="12" Background="{DynamicResource SukiPrimaryColorLow}" Padding="8" BorderThickness="1" BorderBrush="{DynamicResource SukiBorder}">
+                    <Border CornerRadius="0" Background="{DynamicResource SukiPrimaryColorLow}" Padding="8" BorderThickness="1" BorderBrush="{DynamicResource SukiBorder}">
                         <local:EqualizerCurveControl Height="250" Accent="{DynamicResource SukiPrimaryColor}" GridBrush="{DynamicResource SukiBorder}" TextBrush="{DynamicResource SukiText}" />
                     </Border>
                     <TextBlock Text="32 Hz — 16 kHz · ±15 dB · 曲线连接实际生效的十段增益" FontSize="12" Foreground="{DynamicResource SukiLowText}" TextWrapping="Wrap" />

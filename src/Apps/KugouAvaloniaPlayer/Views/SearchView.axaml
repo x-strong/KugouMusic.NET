@@ -19,7 +19,7 @@
                 <TextBox Grid.Column="0"
                          Text="{Binding SearchKeyword}"
                          PlaceholderText="输入歌曲、歌手、歌单或专辑..."
-                         CornerRadius="8"
+                         CornerRadius="0"
                          Height="42"
                          FontSize="15"
                          VerticalContentAlignment="Center"

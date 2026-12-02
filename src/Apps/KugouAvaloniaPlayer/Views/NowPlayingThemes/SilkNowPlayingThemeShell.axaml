@@ -10,7 +10,7 @@
         <Style Selector="Border.SilkThemeGlass">
             <Setter Property="BorderBrush" Value="#28FFFFFF" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="20" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="BoxShadow" Value="0 18 50 0 #66000000" />
         </Style>
         <Style Selector="TextBlock.SilkThemeSettingsLabel">
@@ -20,7 +20,7 @@
         <Style Selector="Button.SilkThemeSegment">
             <Setter Property="Background" Value="#14FFFFFF" />
             <Setter Property="Foreground" Value="#DDE8ECF3" />
-            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Padding" Value="10,7" />
         </Style>
         <Style Selector="Button.SilkThemeSegment:pointerover">
@@ -47,7 +47,7 @@
                 Background="#D9141720"
                 BorderBrush="#55FFFFFF"
                 BorderThickness="1"
-                CornerRadius="12"
+                CornerRadius="0"
                 IsHitTestVisible="False">
             <TextBlock x:Name="DiagnosticTextControl"
                        Text="正在初始化"
@@ -94,7 +94,7 @@
                                         <StackPanel Orientation="Horizontal" Spacing="6">
                                             <Border x:Name="LatentSelectionDot" Width="6"
                                                     Height="6"
-                                                    CornerRadius="3"
+                                                    CornerRadius="0"
                                                     Background="#FF8EA0C6"
                                                     IsVisible="{Binding IsLatentMaterialBackground}" />
                                             <TextBlock Text="动态材质" />
@@ -107,7 +107,7 @@
                                         <StackPanel Orientation="Horizontal" Spacing="6">
                                             <Border x:Name="CoverSelectionDot" Width="6"
                                                     Height="6"
-                                                    CornerRadius="3"
+                                                    CornerRadius="0"
                                                     Background="#FF8EA0C6"
                                                     IsVisible="{Binding IsBlurredCoverBackground}" />
                                             <TextBlock Text="模糊封面" />
@@ -122,7 +122,7 @@
 
             <Border x:Name="SettingsButtonGlass" Width="48"
                     Height="48"
-                    CornerRadius="24"
+                    CornerRadius="0"
                     Background="#E5121928"
                     BorderBrush="#35FFFFFF"
                     BorderThickness="1">
