@@ -46,7 +46,7 @@
             <Setter Property="Width" Value="38" />
             <Setter Property="Height" Value="38" />
             <Setter Property="Padding" Value="0" />
-            <Setter Property="CornerRadius" Value="19" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Background" Value="{DynamicResource DiscoverScrollButtonBrush}" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Cursor" Value="Hand" />
@@ -147,7 +147,7 @@
                                                     Height="184"
                                                     Command="{Binding #DiscoverRoot.((vm:DiscoverViewModel)DataContext).OpenTopCardCommand}"
                                                     CommandParameter="{Binding .}">
-                                                <Border CornerRadius="14"
+                                                <Border CornerRadius="0"
                                                         ClipToBounds="True"
                                                         BorderBrush="{DynamicResource DiscoverTopCardBorderBrush}"
                                                         BorderThickness="1">
@@ -173,7 +173,7 @@
                                                                        TextTrimming="CharacterEllipsis" />
 
                                                             <Border Grid.Row="2"
-                                                                    CornerRadius="9"
+                                                                    CornerRadius="0"
                                                                     Background="#33000000"
                                                                     Padding="8,6">
                                                                 <StackPanel Spacing="2">
@@ -315,7 +315,7 @@
                                                 Height="176"
                                                 Command="{Binding #DiscoverRoot.((vm:DiscoverViewModel)DataContext).OpenRankCardCommand}"
                                                 CommandParameter="{Binding .}">
-                                            <Border CornerRadius="10"
+                                            <Border CornerRadius="0"
                                                     Background="{DynamicResource DiscoverRankCardBrush}"
                                                     BorderBrush="{DynamicResource DiscoverRankCardBorderBrush}"
                                                     BorderThickness="1"
@@ -334,7 +334,7 @@
                                                     <Grid Grid.Row="1" ColumnDefinitions="96,220" ColumnSpacing="28">
                                                         <Border Width="96"
                                                                 Height="96"
-                                                                CornerRadius="8"
+                                                                CornerRadius="0"
                                                                 ClipToBounds="True"
                                                                 VerticalAlignment="Center">
                                                             <Image asyncImageLoader:ImageLoader.Source="{Binding Cover}"

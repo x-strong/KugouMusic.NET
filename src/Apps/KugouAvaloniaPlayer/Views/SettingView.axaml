@@ -14,7 +14,7 @@
                 <ListBox Grid.Row="1" Classes="SettingsNavigation" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                     <ListBox.ItemTemplate><DataTemplate x:DataType="models:SettingsCategory">
                         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
-                            <Border Classes="NavIconTile" Width="30" Height="30" CornerRadius="9" VerticalAlignment="Center">
+                            <Border Classes="NavIconTile" Width="30" Height="30" CornerRadius="0" VerticalAlignment="Center">
                                 <PathIcon Classes="NavIcon" Data="{Binding Icon}" Width="16" Height="16" />
                             </Border>
                             <TextBlock Grid.Column="1" Classes="NavTitle" Text="{Binding Title}" VerticalAlignment="Center" TextWrapping="Wrap" />

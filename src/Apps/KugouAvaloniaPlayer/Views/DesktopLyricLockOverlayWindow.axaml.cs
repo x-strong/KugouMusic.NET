@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Input;
+using KugouAvaloniaPlayer.Controls;
 using KugouAvaloniaPlayer.ViewModels;
 
 namespace KugouAvaloniaPlayer.Views;
@@ -9,6 +10,7 @@ public partial class DesktopLyricLockOverlayWindow : Window
     public DesktopLyricLockOverlayWindow()
     {
         InitializeComponent();
+        SquareCorners.Attach(this);
     }
 
     public DesktopLyricViewModel? ViewModel => DataContext as DesktopLyricViewModel;

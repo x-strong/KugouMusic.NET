@@ -11,7 +11,7 @@
             <Setter Property="Background" Value="#E5121928" />
             <Setter Property="BorderBrush" Value="#28F2EBDD" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="24" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="BoxShadow" Value="0 18 50 0 #66000000" />
         </Style>
         <Style Selector="TextBlock.FumeSettingsLabel">
@@ -26,7 +26,7 @@
         <Style Selector="Button.FumeSegment">
             <Setter Property="Background" Value="#14FFFFFF" />
             <Setter Property="Foreground" Value="#DDF2EBDD" />
-            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Padding" Value="12,7" />
         </Style>
         <Style Selector="Button.FumeSegment:pointerover">
@@ -158,7 +158,7 @@
                                             <StackPanel Orientation="Horizontal" Spacing="7">
                                                 <Border Width="6"
                                                         Height="6"
-                                                        CornerRadius="3"
+                                                        CornerRadius="0"
                                                         Background="#FFD6A91F"
                                                         IsVisible="{Binding IsLatentMaterialBackground}" />
                                                 <TextBlock Text="动态材质" />
@@ -171,7 +171,7 @@
                                             <StackPanel Orientation="Horizontal" Spacing="7">
                                                 <Border Width="6"
                                                         Height="6"
-                                                        CornerRadius="3"
+                                                        CornerRadius="0"
                                                         Background="#FFD6A91F"
                                                         IsVisible="{Binding IsBlurredCoverBackground}" />
                                                 <TextBlock Text="模糊封面" />
@@ -215,7 +215,7 @@
                                             <StackPanel Orientation="Horizontal" Spacing="7">
                                                 <Border Width="6"
                                                         Height="6"
-                                                        CornerRadius="3"
+                                                        CornerRadius="0"
                                                         Background="#FFD6A91F"
                                                         IsVisible="{Binding FumeTuning.IsSteppedCamera}" />
                                                 <TextBlock Text="定格" />
@@ -228,7 +228,7 @@
                                             <StackPanel Orientation="Horizontal" Spacing="7">
                                                 <Border Width="6"
                                                         Height="6"
-                                                        CornerRadius="3"
+                                                        CornerRadius="0"
                                                         Background="#FFD6A91F"
                                                         IsVisible="{Binding FumeTuning.IsSmoothCamera}" />
                                                 <TextBlock Text="平滑" />
@@ -367,7 +367,7 @@
 
             <Border Width="48"
                     Height="48"
-                    CornerRadius="24"
+                    CornerRadius="0"
                     Background="#E5121928"
                     BorderBrush="#35D6A91F"
                     BorderThickness="1">

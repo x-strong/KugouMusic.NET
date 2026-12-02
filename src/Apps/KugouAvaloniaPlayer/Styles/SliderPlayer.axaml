@@ -63,7 +63,7 @@
                                             <!-- 实际的视觉线条：高度6px -->
                                             <Border Name="PART_DecreaseBorder"
                                                     Height="6"
-                                                    CornerRadius="3"
+                                                    CornerRadius="0"
                                                     Background="{TemplateBinding Background}"
                                                     VerticalAlignment="Center" />
                                         </ControlTemplate>
@@ -83,7 +83,7 @@
                                             <!-- 实际的视觉线条：高度6px -->
                                             <Border Name="PART_IncreaseBorder"
                                                     Height="6"
-                                                    CornerRadius="3"
+                                                    CornerRadius="0"
                                                     Background="{TemplateBinding Background}"
                                                     VerticalAlignment="Center" />
                                         </ControlTemplate>
@@ -104,7 +104,7 @@
                                             <Border Background="{TemplateBinding Background}"
                                                     BorderBrush="{TemplateBinding BorderBrush}"
                                                     BorderThickness="{TemplateBinding BorderThickness}"
-                                                    CornerRadius="50" />
+                                                    CornerRadius="0" />
                                         </ControlTemplate>
                                     </Thumb.Template>
                                 </Thumb>

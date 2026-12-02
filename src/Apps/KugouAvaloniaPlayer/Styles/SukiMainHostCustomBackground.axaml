@@ -11,7 +11,7 @@
                                     IsHitTestVisible="True">
                     <Border Background="Transparent"
                             ClipToBounds="True"
-                            CornerRadius="{TemplateBinding CornerRadius}">
+                            CornerRadius="0">
                         <Grid IsHitTestVisible="True">
                             <Panel Name="PART_Root">
                                 <suki:SukiBackground Name="PART_Background"
@@ -43,7 +43,7 @@
                                                   ClipToBounds="True"
                                                   Content="{TemplateBinding Content}"
                                                   ContentTemplate="{TemplateBinding ContentTemplate}"
-                                                  CornerRadius="{TemplateBinding CornerRadius}"
+                                                  CornerRadius="0"
                                                   IsHitTestVisible="True" />
                             </Panel>
 

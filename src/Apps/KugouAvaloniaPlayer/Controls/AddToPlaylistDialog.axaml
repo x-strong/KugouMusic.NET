@@ -59,13 +59,13 @@
     <Border Width="760"
             Padding="22"
             Background="{DynamicResource SukiBackground}"
-            CornerRadius="18">
+            CornerRadius="0">
         <Grid RowDefinitions="Auto,Auto,*,Auto">
             <Grid ColumnDefinitions="Auto,*"
                   Margin="0,0,0,18">
                 <Border Width="72"
                         Height="72"
-                        CornerRadius="16"
+                        CornerRadius="0"
                         ClipToBounds="True"
                         Background="{DynamicResource SukiPrimaryColorLow}">
                     <Image asyncImageLoader:ImageLoader.Source="{Binding SongCover}"
@@ -100,7 +100,7 @@
 
                 <Border Grid.Column="1"
                         Padding="12,8"
-                        CornerRadius="999"
+                        CornerRadius="0"
                         Background="{DynamicResource SukiPrimaryColorLow}">
                     <TextBlock Text="{Binding FilteredPlaylists.Count, StringFormat='共 {0} 个可选歌单'}"
                                Foreground="{DynamicResource SukiLowText}" />
@@ -110,7 +110,7 @@
             <Grid Row="2">
                 <Border IsVisible="{Binding !HasFilteredPlaylists}"
                         Padding="24"
-                        CornerRadius="16"
+                        CornerRadius="0"
                         Background="{DynamicResource SukiPrimaryColorLow}">
                     <StackPanel HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
@@ -145,9 +145,9 @@
                                         CommandParameter="{Binding .}">
                                     <Grid>
                                         <Border Classes="Chrome"
-                                                CornerRadius="18" />
+                                                CornerRadius="0" />
 
-                                        <Border CornerRadius="18"
+                                        <Border CornerRadius="0"
                                                 BorderBrush="{StaticResource SukiPrimaryColor}"
                                                 BorderThickness="2"
                                                 IsVisible="{Binding IsSelected}" />
@@ -156,7 +156,7 @@
                                               Margin="10">
                                             <Border Width="66"
                                                     Height="66"
-                                                    CornerRadius="14"
+                                                    CornerRadius="0"
                                                     ClipToBounds="True"
                                                     Background="{StaticResource SukiPrimaryColor0}"
                                                     VerticalAlignment="Center">
@@ -171,7 +171,7 @@
                                                         VerticalAlignment="Center"
                                                         Spacing="5">
                                                 <Border Padding="8,3"
-                                                        CornerRadius="999"
+                                                        CornerRadius="0"
                                                         HorizontalAlignment="Left"
                                                         Background="{StaticResource SukiPrimaryColor0}">
                                                     <TextBlock Text="{Binding BadgeText}"

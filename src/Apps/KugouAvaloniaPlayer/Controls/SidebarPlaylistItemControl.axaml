@@ -9,7 +9,7 @@
 
     <Border Name="ItemShell"
             Height="40"
-            CornerRadius="8"
+            CornerRadius="0"
             ContextRequested="ItemShell_OnContextRequested">
         <Button Classes="SidebarPlaylistOption"
                 Classes.selected="{Binding IsSelected}"
@@ -19,7 +19,7 @@
                   VerticalAlignment="Center">
                 <Border Width="28"
                         Height="28"
-                        CornerRadius="6"
+                        CornerRadius="0"
                         ClipToBounds="True"
                         VerticalAlignment="Center">
                     <Image asyncImageLoader:ImageLoader.Source="{Binding Cover}"

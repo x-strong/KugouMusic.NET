@@ -22,7 +22,7 @@
             <StackPanel HorizontalAlignment="Center" Spacing="8">
                 <Border Width="60"
                         Height="60"
-                        CornerRadius="26"
+                        CornerRadius="0"
                         ClipToBounds="True"
                         Background="#E0E0E0">
                     <Image asyncImageLoader:ImageLoader.Source="{Binding UserAvatar}"

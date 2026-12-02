@@ -6,7 +6,7 @@
         <Setter Property="Background" Value="{DynamicResource SukiCardBackground}" />
         <Setter Property="BorderBrush" Value="#15888888" />
         <Setter Property="Padding" Value="24,6" />
-        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="CornerRadius" Value="0" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -15,7 +15,7 @@
                 <Panel Background="Transparent">
                     <Border x:Name="HoverBorder"
                             Background="{TemplateBinding BorderBrush}"
-                            CornerRadius="{TemplateBinding CornerRadius}"
+                            CornerRadius="0"
                             Opacity="0">
                         <Border.Transitions>
                             <Transitions>
@@ -26,7 +26,7 @@
 
                     <Border x:Name="CheckedBorder"
                             Background="{TemplateBinding Background}"
-                            CornerRadius="{TemplateBinding CornerRadius}"
+                            CornerRadius="0"
                             BoxShadow="0 1 4 0 #20000000"
                             Opacity="0">
                         <Border.Transitions>

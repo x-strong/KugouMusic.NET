@@ -31,6 +31,34 @@
         <StyleInclude Source="avares://KugouAvaloniaPlayer/Styles/SongListStyles.axaml" />
         <StyleInclude Source="avares://KugouAvaloniaPlayer/Styles/MediaCardStyles.axaml" />
         <StyleInclude Source="avares://KugouAvaloniaPlayer/Styles/NowPlayingGlassStyles.axaml" />
+
+        <!-- 全局直角：覆盖 SukiUI 主题与标准控件的默认圆角 -->
+        <Style Selector="Border">
+            <Setter Property="CornerRadius" Value="0" />
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="CornerRadius" Value="0" />
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="CornerRadius" Value="0" />
+        </Style>
+        <Style Selector="suki|GlassCard">
+            <Setter Property="CornerRadius" Value="0" />
+        </Style>
+        <Style Selector="ToolTip">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            BoxShadow="{DynamicResource SukiPopupShadow}"
+                            Margin="{TemplateBinding Margin}"
+                            CornerRadius="0">
+                        <ContentPresenter Margin="{TemplateBinding Padding}"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
     </Application.Styles>
 
     <Application.Resources>

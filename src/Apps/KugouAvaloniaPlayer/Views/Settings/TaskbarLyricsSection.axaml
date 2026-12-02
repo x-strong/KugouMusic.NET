@@ -64,7 +64,7 @@
                     <TextBlock Classes="RowHint" Text="同时用于翻译。" />
                     <TextBlock Classes="RowHint" Text="{Binding TaskbarUnplayedColorError}" IsVisible="{Binding HasTaskbarUnplayedColorError}" Foreground="{DynamicResource SukiDangerColor}" />
                 </StackPanel>
-                <Border Grid.Column="1" Classes="Swatch" CornerRadius="6" Background="{Binding TaskbarUnplayedColorPreviewBrush}" />
+                <Border Grid.Column="1" Classes="Swatch" CornerRadius="0" Background="{Binding TaskbarUnplayedColorPreviewBrush}" />
                 <TextBox Grid.Column="2" PlaceholderText="#FF2E2E2E" Text="{Binding TaskbarUnplayedColorHexInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                 <Button Grid.Column="3" Classes="Basic" MinWidth="64" Content="应用" Command="{Binding ApplyTaskbarUnplayedColorHexCommand}" />
             </localControls:SettingsRow>
@@ -73,7 +73,7 @@
                     <TextBlock Classes="RowTitle" Text="已播放颜色" />
                     <TextBlock Classes="RowHint" Text="{Binding TaskbarPlayedColorError}" IsVisible="{Binding HasTaskbarPlayedColorError}" Foreground="{DynamicResource SukiDangerColor}" />
                 </StackPanel>
-                <Border Grid.Column="1" Classes="Swatch" CornerRadius="6" Background="{Binding TaskbarPlayedColorPreviewBrush}" />
+                <Border Grid.Column="1" Classes="Swatch" CornerRadius="0" Background="{Binding TaskbarPlayedColorPreviewBrush}" />
                 <TextBox Grid.Column="2" PlaceholderText="#FF268EEB" Text="{Binding TaskbarPlayedColorHexInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                 <Button Grid.Column="3" Classes="Basic" MinWidth="64" Content="应用" Command="{Binding ApplyTaskbarPlayedColorHexCommand}" />
             </localControls:SettingsRow>

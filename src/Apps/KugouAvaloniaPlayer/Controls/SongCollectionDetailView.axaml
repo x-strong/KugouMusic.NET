@@ -55,7 +55,7 @@
             <Setter Property="Width" Value="42" />
             <Setter Property="Height" Value="42" />
             <Setter Property="Padding" Value="0" />
-            <Setter Property="CornerRadius" Value="21" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Background" Value="{DynamicResource CollectionHeroIconButtonBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource CollectionHeroButtonBorderBrush}" />
             <Setter Property="BorderThickness" Value="1" />
@@ -66,7 +66,7 @@
         <Style Selector="Button.HeroPrimaryButton">
             <Setter Property="MinHeight" Value="44" />
             <Setter Property="Padding" Value="18,0" />
-            <Setter Property="CornerRadius" Value="22" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Foreground" Value="White" />
             <Setter Property="FontWeight" Value="SemiBold" />
@@ -78,7 +78,7 @@
             <Setter Property="MinHeight" Value="38" />
             <Setter Property="MinWidth" Value="126" />
             <Setter Property="Padding" Value="12,0" />
-            <Setter Property="CornerRadius" Value="19" />
+            <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Background" Value="{DynamicResource CollectionHeroActionBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource CollectionHeroActionBorderBrush}" />
             <Setter Property="BorderThickness" Value="1" />
@@ -103,7 +103,7 @@
         <Grid Grid.Row="0"
               Height="188"
               ClipToBounds="False">
-            <Border CornerRadius="22,22,0,0"
+            <Border CornerRadius="0"
                     ClipToBounds="True"
                     Background="{DynamicResource SukiPrimaryColorLow}">
                 <Grid>
@@ -140,7 +140,7 @@
                         Width="164"
                         Height="164"
                         IsVisible="{Binding #Root.ShowCover}"
-                        CornerRadius="16"
+                        CornerRadius="0"
                         ClipToBounds="True"
                         VerticalAlignment="Top"
                         BorderBrush="{DynamicResource CollectionCoverBorderBrush}"
@@ -258,7 +258,7 @@
                         Classes="CollectionPanel"
                         Margin="{Binding #Root.ListMargin}"
                         Padding="22,16,22,0"
-                        CornerRadius="18"
+                        CornerRadius="0"
                         IsVisible="{Binding #Root.ShowSongList}">
             <Grid RowDefinitions="Auto,*">
                 <Grid ColumnDefinitions="*,150,80,150"

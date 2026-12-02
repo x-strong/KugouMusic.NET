@@ -83,7 +83,11 @@ public partial class SidebarPlaylistItemControl : UserControl
 
     private MenuFlyout EnsureContextFlyout()
     {
-        return _contextFlyout ??= new MenuFlyout();
+        if (_contextFlyout != null)
+            return _contextFlyout;
+        _contextFlyout = new MenuFlyout();
+        SquareCorners.HookFlyout(_contextFlyout);
+        return _contextFlyout;
     }
 
     private void PopulateMenu(MenuFlyout flyout, PlaylistItem item)

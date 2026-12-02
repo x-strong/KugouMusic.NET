@@ -19,7 +19,7 @@
                                 <suki:GlassCard Name="Glass"
                                                 BorderThickness="1"
                                                 BorderBrush="{DynamicResource SukiBorderBrush}"
-                                                CornerRadius="18"
+                                                CornerRadius="0"
                                                 IsAnimated="False" />
                                 <DockPanel ClipToBounds="True">
                                     <Button Name="PART_SidebarToggleButton"
@@ -61,7 +61,7 @@
                                             <StackPanel.Styles>
                                                 <Style Selector="suki|GlassCard.Search:pointerover, suki|GlassCard.Search:focus-within">
                                                     <Setter Property="Width" Value="190" />
-                                                    <Setter Property="CornerRadius" Value="12" />
+                                                    <Setter Property="CornerRadius" Value="0" />
                                                 </Style>
                                             </StackPanel.Styles>
                                             <suki:GlassCard Width="42"
@@ -69,7 +69,7 @@
                                                             Margin="15,10,15,15"
                                                             HorizontalAlignment="Right"
                                                             Classes="Search"
-                                                            CornerRadius="22"
+                                                            CornerRadius="0"
                                                             IsAnimated="False"
                                                             IsVisible="{TemplateBinding IsMenuExpanded}">
                                                 <suki:GlassCard.Transitions>
