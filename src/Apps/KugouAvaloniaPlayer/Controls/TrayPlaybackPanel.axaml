@@ -68,7 +68,7 @@
             <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
                 <Border Width="44"
                         Height="44"
-                        CornerRadius="{StaticResource KaRadiusCompact}"
+                        CornerRadius="0"
                         ClipToBounds="True"
                         Background="{DynamicResource VelaSurfaceMutedBrush}">
                     <Panel>
@@ -227,7 +227,7 @@
         </Grid>
 
         <!-- 紧凑音量控制 -->
-        <Border CornerRadius="{StaticResource KaRadiusCompact}"
+        <Border CornerRadius="0"
                 Padding="8,4"
                 Background="{DynamicResource VelaSurfaceMutedBrush}">
             <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">

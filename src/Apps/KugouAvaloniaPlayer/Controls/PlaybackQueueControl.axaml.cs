@@ -97,6 +97,7 @@ public partial class PlaybackQueueControl : UserControl
         _queueItemMenu?.Close();
         var queueItemMenu = new VelaContextMenu { MenuMinWidth = 188 };
         _queueItemMenu = queueItemMenu;
+        SquareCorners.AttachVelaMenu(queueItemMenu);
 
         queueItemMenu.Items.Add(new VelaMenuItem
         {

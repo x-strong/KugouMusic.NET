@@ -154,6 +154,7 @@ public partial class SongListItemControl : UserControl
             Placement = PlacementMode.BottomEdgeAlignedRight,
             MenuMinWidth = 196
         };
+        SquareCorners.AttachVelaMenu(_moreMenu);
         return _moreMenu;
     }
 
@@ -164,6 +165,7 @@ public partial class SongListItemControl : UserControl
         {
             MenuMinWidth = 196
         };
+        SquareCorners.AttachVelaMenu(_contextMenu);
         return _contextMenu;
     }
 

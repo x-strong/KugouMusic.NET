@@ -35,7 +35,7 @@
                         VerticalAlignment="Center">
                 <Border Width="28"
                         Height="28"
-                        CornerRadius="{StaticResource VelaRadiusPill}"
+                        CornerRadius="0"
                         Background="{DynamicResource VelaAccentSubtleBrush}">
                     <PathIcon Width="14"
                               Height="14"
@@ -61,7 +61,7 @@
         <Border Grid.Row="1"
                 Padding="14,12"
                 Margin="0,0,0,12"
-                CornerRadius="{StaticResource KaRadiusCompact}"
+                CornerRadius="0"
                 Background="{DynamicResource VelaSurfaceMutedBrush}"
                 BorderBrush="{DynamicResource VelaBorderSubtleBrush}"
                 BorderThickness="1">
@@ -104,7 +104,7 @@
                             <Border Grid.Column="0"
                                     Width="44"
                                     Height="44"
-                                    CornerRadius="{StaticResource KaRadiusSm}"
+                                    CornerRadius="0"
                                     ClipToBounds="True"
                                     BorderBrush="{DynamicResource VelaBorderSubtleBrush}"
                                     BorderThickness="1"

@@ -8,6 +8,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Data;
 using Avalonia.LogicalTree;
 using Avalonia.VisualTree;
+using Vela.Avalonia.Controls;
 
 namespace KugouAvaloniaPlayer.Controls;
 
@@ -20,6 +21,7 @@ public static class SquareCorners
 {
     private static readonly Dictionary<Type, AvaloniaProperty[]> PropertyCache = new();
     private static readonly HashSet<Control> HookedRoots = new();
+    private static readonly HashSet<Control> HookedGlassMenus = new();
     private static long _lastApplyTicks;
 
     /// <summary>Hooks a window (or any control tree) so all corners stay square.</summary>
@@ -47,6 +49,88 @@ public static class SquareCorners
             return;
         flyout.Opened -= OnFlyoutOpened;
         flyout.Opened += OnFlyoutOpened;
+    }
+
+    /// <summary>Hooks a Vela context menu so its popup surface stays square on every open.</summary>
+    public static void AttachVelaMenu(VelaContextMenu menu)
+    {
+        if (menu == null)
+            return;
+        menu.Opened -= OnVelaMenuOpened;
+        menu.Opened += OnVelaMenuOpened;
+        ApplyVelaMenuVisual(menu);
+    }
+
+    private static void OnVelaMenuOpened(object? sender, EventArgs e)
+    {
+        if (sender is VelaContextMenu menu)
+            ApplyVelaMenuVisual(menu);
+    }
+
+    private static void ApplyVelaMenuVisual(VelaContextMenu menu)
+    {
+        var type = typeof(VelaContextMenu);
+        if (type.GetField("_surface", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(menu) is Visual surface)
+        {
+            Apply(surface);
+            return;
+        }
+
+        if (type.GetField("_popup", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(menu) is Popup popup &&
+            popup.Child is Visual child)
+            Apply(child);
+    }
+
+    /// <summary>Hooks a Vela glass menu so its trigger and expanded rows stay square.</summary>
+    [UnconditionalSuppressMessage("Trimming", "IL2075", Justification = "Vela's SpringRunner is a pinned dependency with a private tick callback.")]
+    public static void AttachVelaGlassMenu(VelaGlassMenu menu)
+    {
+        if (menu == null || !HookedGlassMenus.Add(menu))
+            return;
+        Attach(menu);
+        menu.Opened -= OnGlassMenuOpened;
+        menu.Opened += OnGlassMenuOpened;
+
+        var runner = typeof(VelaGlassMenu)
+            .GetField("_runner", BindingFlags.Instance | BindingFlags.NonPublic)
+            ?.GetValue(menu);
+        var onTick = runner?.GetType()
+            .GetField("_onTick", BindingFlags.Instance | BindingFlags.NonPublic);
+        if (onTick?.GetValue(runner) is not Func<double, bool> originalTick)
+            return;
+
+        onTick.SetValue(runner, new Func<double, bool>(dt =>
+        {
+            var active = originalTick(dt);
+            Apply(menu);
+            return active;
+        }));
+    }
+
+    private static void OnGlassMenuOpened(object? sender, EventArgs e)
+    {
+        if (sender is VelaGlassMenu menu)
+            Apply(menu);
+    }
+
+    /// <summary>Hooks a Vela tray icon so its custom flyout stays square on Windows/macOS.</summary>
+    public static void AttachVelaTrayIcon(VelaTrayIcon tray)
+    {
+        if (tray == null)
+            return;
+        tray.FlyoutOpened -= OnTrayFlyoutOpened;
+        tray.FlyoutOpened += OnTrayFlyoutOpened;
+    }
+
+    private static void OnTrayFlyoutOpened(object? sender, EventArgs e)
+    {
+        if (sender is not VelaTrayIcon tray)
+            return;
+        var flyout = typeof(VelaTrayIcon)
+            .GetField("_flyoutWindow", BindingFlags.Instance | BindingFlags.NonPublic)
+            ?.GetValue(tray) as Visual;
+        if (flyout is not null)
+            Apply(flyout);
     }
 
     /// <summary>Applies the local-value override to the element and its whole tree.</summary>

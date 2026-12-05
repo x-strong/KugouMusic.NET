@@ -447,9 +447,8 @@ public partial class VolumeMorphButton : UserControl
     {
         var w = Math.Max(24.0, _morphW.Value);
         var h = Math.Max(24.0, _morphH.Value);
-        var r = Math.Clamp(_morphRadius.Value, 6.0, Math.Min(w, h) * 0.5);
         var rev = Math.Clamp(_reveal.Value, 0.0, 1.0);
-        var corner = new CornerRadius(r);
+        var corner = new CornerRadius(0);
 
         ShellRoot.Width = w;
         ShellRoot.Height = h;
@@ -458,7 +457,7 @@ public partial class VolumeMorphButton : UserControl
         var bottomOutset = ExpandedBottomOutset * rev;
         AnchorPanel.BottomOutset = bottomOutset;
         MuteButton.Margin = new Thickness(0, 0, 0, bottomOutset);
-        MuteButton.CornerRadius = new CornerRadius(CollapsedCornerRadius + (TriggerSize * 0.5 - CollapsedCornerRadius) * rev);
+        MuteButton.CornerRadius = corner;
 
         var glassActive = rev > 0.006 || IsOpen;
         SetGlassActive(glassActive);

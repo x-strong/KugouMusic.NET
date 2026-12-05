@@ -145,6 +145,8 @@ public partial class StandardNowPlayingThemeView : UserControl
         if (MoreGlassMenu == null || _nowPlayingViewModel == null)
             return;
 
+        SquareCorners.AttachVelaGlassMenu(MoreGlassMenu);
+
         var vm = _nowPlayingViewModel;
         MoreGlassMenu.Items.Clear();
 

@@ -531,7 +531,7 @@
                                                                        Text="{Binding Rank}" />
                                                             <Border Grid.Column="1"
                                                                     Width="40" Height="40"
-                                                                    CornerRadius="{StaticResource KaRadiusSm}"
+                                                                    CornerRadius="0"
                                                                     ClipToBounds="True"
                                                                     Background="{DynamicResource VelaSurfaceMutedBrush}">
                                                                 <Image asyncImageLoader:ImageLoader.Source="{Binding Song.Cover}"
@@ -587,7 +587,7 @@
                                                                        Text="{Binding Rank}" />
                                                             <Border Grid.Column="1"
                                                                     Width="40" Height="40"
-                                                                    CornerRadius="20"
+                                                                    CornerRadius="0"
                                                                     ClipToBounds="True"
                                                                     Background="{DynamicResource VelaSurfaceMutedBrush}">
                                                                 <Panel>
@@ -674,7 +674,7 @@
                                                                    Text="{Binding Rank}" />
                                                         <Border Grid.Column="1"
                                                                 Width="44" Height="44"
-                                                                CornerRadius="{StaticResource KaRadiusSm}"
+                                                                CornerRadius="0"
                                                                 ClipToBounds="True"
                                                                 Background="{DynamicResource VelaSurfaceMutedBrush}">
                                                             <Panel>

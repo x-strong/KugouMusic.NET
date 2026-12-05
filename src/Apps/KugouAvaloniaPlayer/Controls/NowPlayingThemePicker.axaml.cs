@@ -19,6 +19,7 @@ public partial class NowPlayingThemePicker : UserControl
     public NowPlayingThemePicker()
     {
         InitializeComponent();
+        SquareCorners.AttachVelaGlassMenu(ThemeGlassMenu);
 
         foreach (var option in NowPlayingThemePresetRegistry.Presets)
         {

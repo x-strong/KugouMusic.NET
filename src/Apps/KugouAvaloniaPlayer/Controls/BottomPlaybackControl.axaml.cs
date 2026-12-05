@@ -251,6 +251,7 @@ public partial class BottomPlaybackControl : UserControl
             MenuMinWidth = 124
         };
         _speedMenu = speedMenu;
+        SquareCorners.AttachVelaMenu(speedMenu);
 
         var currentSpeed = vm.Player.PlaybackSpeedSelection;
         foreach (var option in PlaybackSpeedOptions)

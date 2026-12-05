@@ -84,6 +84,7 @@ public partial class SidebarPlaylistItemControl : UserControl
         {
             MenuMinWidth = 176
         };
+        SquareCorners.AttachVelaMenu(_contextMenu);
         return _contextMenu;
     }
 

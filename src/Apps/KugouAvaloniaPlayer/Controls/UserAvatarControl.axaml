@@ -22,7 +22,7 @@
             <StackPanel HorizontalAlignment="Center" Spacing="8">
                 <Border Width="60"
                         Height="60"
-                        CornerRadius="{StaticResource VelaRadiusPill}"
+                        CornerRadius="0"
                         ClipToBounds="True"
                         Background="{DynamicResource VelaSurfaceMutedBrush}">
                     <Image asyncImageLoader:ImageLoader.Source="{Binding UserAvatar}"

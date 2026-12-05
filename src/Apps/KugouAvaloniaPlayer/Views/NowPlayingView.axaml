@@ -271,7 +271,7 @@
                                 chrome:WindowDecorationProperties.ElementRole="User">
                             <vela:VelaGlassCard Width="38"
                                                 Height="38"
-                                                CornerRadius="19"
+                                                CornerRadius="0"
                                                 Padding="0"
                                                 BlurRadius="36"
                                                 TintLevel="Standard"
@@ -287,7 +287,7 @@
 
                         <!-- 右上角毛玻璃窗口控制胶囊 -->
                         <vela:VelaGlassCard Grid.Column="1"
-                                            CornerRadius="18"
+                                            CornerRadius="0"
                                             Height="36"
                                             Padding="0"
                                             BlurRadius="32"
@@ -297,7 +297,7 @@
                                             Margin="0,-32,-24,0"
                                             chrome:WindowDecorationProperties.ElementRole="User">
                             <Border Background="Transparent"
-                                    CornerRadius="18"
+                                    CornerRadius="0"
                                     Padding="4,0"
                                     chrome:WindowDecorationProperties.ElementRole="User">
                                 <StackPanel Orientation="Horizontal"
@@ -364,7 +364,7 @@
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Top"
                                     Margin="0,22,0,0"
-                                    CornerRadius="18"
+                                    CornerRadius="0"
                                     Padding="16,8"
                                     BlurRadius="32"
                                     TintLevel="HighContrast"

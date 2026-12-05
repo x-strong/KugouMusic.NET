@@ -260,7 +260,7 @@
 
                         <vela:VelaSplitButton Variant="Primary"
                                               MinHeight="36"
-                                              CornerRadius="{StaticResource VelaRadiusControl}"
+                                              CornerRadius="0"
                                               LeadingIcon="{DynamicResource VelaIconFolder}"
                                               Content="导入文件夹"
                                               Command="{Binding ImportLocalFolderCommand}"
@@ -338,34 +338,34 @@
                                   Padding="0,4,0,90">
                         <WrapPanel Orientation="Horizontal" ItemWidth="196" ItemHeight="252">
                             <StackPanel Spacing="10" Margin="6">
-                                <vela:VelaSkeleton Width="176" Height="176" CornerRadius="14" IsLoading="True" />
-                                <vela:VelaSkeleton Width="132" Height="14" CornerRadius="6" HorizontalAlignment="Left" IsLoading="True" />
-                                <vela:VelaSkeleton Width="88" Height="11" CornerRadius="5" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="176" Height="176" CornerRadius="0" IsLoading="True" />
+                                <vela:VelaSkeleton Width="132" Height="14" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="88" Height="11" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
                             </StackPanel>
                             <StackPanel Spacing="10" Margin="6">
-                                <vela:VelaSkeleton Width="176" Height="176" CornerRadius="14" IsLoading="True" />
-                                <vela:VelaSkeleton Width="144" Height="14" CornerRadius="6" HorizontalAlignment="Left" IsLoading="True" />
-                                <vela:VelaSkeleton Width="76" Height="11" CornerRadius="5" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="176" Height="176" CornerRadius="0" IsLoading="True" />
+                                <vela:VelaSkeleton Width="144" Height="14" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="76" Height="11" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
                             </StackPanel>
                             <StackPanel Spacing="10" Margin="6">
-                                <vela:VelaSkeleton Width="176" Height="176" CornerRadius="14" IsLoading="True" />
-                                <vela:VelaSkeleton Width="118" Height="14" CornerRadius="6" HorizontalAlignment="Left" IsLoading="True" />
-                                <vela:VelaSkeleton Width="92" Height="11" CornerRadius="5" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="176" Height="176" CornerRadius="0" IsLoading="True" />
+                                <vela:VelaSkeleton Width="118" Height="14" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="92" Height="11" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
                             </StackPanel>
                             <StackPanel Spacing="10" Margin="6">
-                                <vela:VelaSkeleton Width="176" Height="176" CornerRadius="14" IsLoading="True" />
-                                <vela:VelaSkeleton Width="150" Height="14" CornerRadius="6" HorizontalAlignment="Left" IsLoading="True" />
-                                <vela:VelaSkeleton Width="82" Height="11" CornerRadius="5" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="176" Height="176" CornerRadius="0" IsLoading="True" />
+                                <vela:VelaSkeleton Width="150" Height="14" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="82" Height="11" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
                             </StackPanel>
                             <StackPanel Spacing="10" Margin="6">
-                                <vela:VelaSkeleton Width="176" Height="176" CornerRadius="14" IsLoading="True" />
-                                <vela:VelaSkeleton Width="126" Height="14" CornerRadius="6" HorizontalAlignment="Left" IsLoading="True" />
-                                <vela:VelaSkeleton Width="90" Height="11" CornerRadius="5" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="176" Height="176" CornerRadius="0" IsLoading="True" />
+                                <vela:VelaSkeleton Width="126" Height="14" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="90" Height="11" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
                             </StackPanel>
                             <StackPanel Spacing="10" Margin="6">
-                                <vela:VelaSkeleton Width="176" Height="176" CornerRadius="14" IsLoading="True" />
-                                <vela:VelaSkeleton Width="138" Height="14" CornerRadius="6" HorizontalAlignment="Left" IsLoading="True" />
-                                <vela:VelaSkeleton Width="78" Height="11" CornerRadius="5" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="176" Height="176" CornerRadius="0" IsLoading="True" />
+                                <vela:VelaSkeleton Width="138" Height="14" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="78" Height="11" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
                             </StackPanel>
                         </WrapPanel>
                     </ScrollViewer>
@@ -395,7 +395,7 @@
                                                     <Button Classes="LocalCardSurfaceButton"
                                                             Command="{Binding #LocalMusicRoot.((vm:LocalMusicLibraryViewModel)DataContext).OpenPlaylistCommand}"
                                                             CommandParameter="{Binding .}">
-                                                        <Border CornerRadius="14"
+                                                        <Border CornerRadius="0"
                                                                 ClipToBounds="True"
                                                                 BorderBrush="{DynamicResource VelaGlassCardOuterHairlineBrush}"
                                                                 BorderThickness="1"
@@ -429,7 +429,7 @@
                                                             CommandParameter="{Binding .}">
                                                         <vela:VelaLiquidGlass Width="40"
                                                                               Height="40"
-                                                                              CornerRadius="20"
+                                                                              CornerRadius="0"
                                                                               GlassTint="#A8101420"
                                                                               BorderBrush="#66FFFFFF"
                                                                               BorderThickness="1"
@@ -515,7 +515,7 @@
                                             <Grid ColumnDefinitions="44,*" ColumnSpacing="12">
                                                 <Border Width="44"
                                                         Height="44"
-                                                        CornerRadius="{StaticResource KaRadiusCompact}"
+                                                        CornerRadius="0"
                                                         ClipToBounds="True"
                                                         BorderBrush="{DynamicResource VelaGlassCardOuterHairlineBrush}"
                                                         BorderThickness="1"

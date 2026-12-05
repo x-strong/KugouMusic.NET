@@ -17,7 +17,7 @@
                     IsVisible="{Binding ShowInitialPrompt}">
             <Border Width="42"
                     Height="42"
-                    CornerRadius="{StaticResource VelaRadiusPill}"
+                    CornerRadius="0"
                     HorizontalAlignment="Center"
                     Background="{DynamicResource VelaSurfaceMutedBrush}">
                 <PathIcon Data="{x:Static kc:KugouIcons.Search}"

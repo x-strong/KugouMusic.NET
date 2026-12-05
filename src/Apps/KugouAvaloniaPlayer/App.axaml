@@ -30,13 +30,13 @@
         <StyleInclude Source="avares://KugouAvaloniaPlayer/Styles/SongListStyles.axaml" />
         <StyleInclude Source="avares://KugouAvaloniaPlayer/Styles/MediaCardStyles.axaml" />
         <!-- 全局直角：覆盖 Vela 主题与标准控件的默认圆角 -->
-        <Style Selector="Border">
+        <Style Selector=":is(Border)">
             <Setter Property="CornerRadius" Value="0" />
         </Style>
-        <Style Selector="Button">
+        <Style Selector=":is(Button)">
             <Setter Property="CornerRadius" Value="0" />
         </Style>
-        <Style Selector="TextBox">
+        <Style Selector=":is(TextBox)">
             <Setter Property="CornerRadius" Value="0" />
         </Style>
         <Style Selector="velaControls|VelaGlassCard">
@@ -44,6 +44,20 @@
         </Style>
         <Style Selector="velaControls|VelaLiquidGlass">
             <Setter Property="CornerRadius" Value="0" />
+        </Style>
+        <Style Selector="ToolTip">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}"
+                            CornerRadius="0">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
         </Style>
     </Application.Styles>
 

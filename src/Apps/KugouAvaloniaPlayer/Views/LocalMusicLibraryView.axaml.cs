@@ -46,6 +46,7 @@ public partial class LocalMusicLibraryView : UserControl
         {
             MenuMinWidth = 172
         };
+        SquareCorners.AttachVelaMenu(_playlistContextMenu);
         return _playlistContextMenu;
     }
 

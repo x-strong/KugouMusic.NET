@@ -82,6 +82,7 @@ partial class App
             FlyoutPadding = new Thickness(8),
             IconThemeMode = VelaTrayIconThemeMode.Original
         };
+        SquareCorners.AttachVelaTrayIcon(_trayIcon);
 
         if (isLinux)
         {

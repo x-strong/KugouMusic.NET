@@ -300,6 +300,7 @@ public partial class MainWindow : KugouWindow
             MenuMinWidth = 212
         };
         _newPlaylistMenu = menu;
+        SquareCorners.AttachVelaMenu(menu);
 
         menu.Items.Add(new VelaMenuItem
         {

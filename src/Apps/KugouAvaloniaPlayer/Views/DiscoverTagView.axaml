@@ -100,34 +100,34 @@
                     <ScrollViewer IsVisible="{Binding IsLoading}" Padding="0,4,0,90">
                         <WrapPanel Orientation="Horizontal" ItemWidth="188" ItemHeight="242">
                             <StackPanel Spacing="9" Margin="8">
-                                <vela:VelaSkeleton Width="168" Height="168" CornerRadius="14" IsLoading="True" />
-                                <vela:VelaSkeleton Width="130" Height="13" CornerRadius="6" HorizontalAlignment="Left" IsLoading="True" />
-                                <vela:VelaSkeleton Width="80" Height="11" CornerRadius="5" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="168" Height="168" CornerRadius="0" IsLoading="True" />
+                                <vela:VelaSkeleton Width="130" Height="13" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="80" Height="11" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
                             </StackPanel>
                             <StackPanel Spacing="9" Margin="8">
-                                <vela:VelaSkeleton Width="168" Height="168" CornerRadius="14" IsLoading="True" />
-                                <vela:VelaSkeleton Width="142" Height="13" CornerRadius="6" HorizontalAlignment="Left" IsLoading="True" />
-                                <vela:VelaSkeleton Width="72" Height="11" CornerRadius="5" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="168" Height="168" CornerRadius="0" IsLoading="True" />
+                                <vela:VelaSkeleton Width="142" Height="13" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="72" Height="11" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
                             </StackPanel>
                             <StackPanel Spacing="9" Margin="8">
-                                <vela:VelaSkeleton Width="168" Height="168" CornerRadius="14" IsLoading="True" />
-                                <vela:VelaSkeleton Width="118" Height="13" CornerRadius="6" HorizontalAlignment="Left" IsLoading="True" />
-                                <vela:VelaSkeleton Width="88" Height="11" CornerRadius="5" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="168" Height="168" CornerRadius="0" IsLoading="True" />
+                                <vela:VelaSkeleton Width="118" Height="13" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="88" Height="11" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
                             </StackPanel>
                             <StackPanel Spacing="9" Margin="8">
-                                <vela:VelaSkeleton Width="168" Height="168" CornerRadius="14" IsLoading="True" />
-                                <vela:VelaSkeleton Width="136" Height="13" CornerRadius="6" HorizontalAlignment="Left" IsLoading="True" />
-                                <vela:VelaSkeleton Width="78" Height="11" CornerRadius="5" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="168" Height="168" CornerRadius="0" IsLoading="True" />
+                                <vela:VelaSkeleton Width="136" Height="13" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="78" Height="11" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
                             </StackPanel>
                             <StackPanel Spacing="9" Margin="8">
-                                <vela:VelaSkeleton Width="168" Height="168" CornerRadius="14" IsLoading="True" />
-                                <vela:VelaSkeleton Width="124" Height="13" CornerRadius="6" HorizontalAlignment="Left" IsLoading="True" />
-                                <vela:VelaSkeleton Width="84" Height="11" CornerRadius="5" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="168" Height="168" CornerRadius="0" IsLoading="True" />
+                                <vela:VelaSkeleton Width="124" Height="13" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="84" Height="11" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
                             </StackPanel>
                             <StackPanel Spacing="9" Margin="8">
-                                <vela:VelaSkeleton Width="168" Height="168" CornerRadius="14" IsLoading="True" />
-                                <vela:VelaSkeleton Width="146" Height="13" CornerRadius="6" HorizontalAlignment="Left" IsLoading="True" />
-                                <vela:VelaSkeleton Width="70" Height="11" CornerRadius="5" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="168" Height="168" CornerRadius="0" IsLoading="True" />
+                                <vela:VelaSkeleton Width="146" Height="13" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
+                                <vela:VelaSkeleton Width="70" Height="11" CornerRadius="0" HorizontalAlignment="Left" IsLoading="True" />
                             </StackPanel>
                         </WrapPanel>
                     </ScrollViewer>
