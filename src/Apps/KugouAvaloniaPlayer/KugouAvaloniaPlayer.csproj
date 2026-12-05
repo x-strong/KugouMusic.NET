@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <OutputType>WinExe</OutputType>
         <TargetFramework Condition="$([MSBuild]::IsOSPlatform('Windows'))">net10.0-windows10.0.19041.0</TargetFramework>
@@ -17,27 +17,47 @@
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     </PropertyGroup>
 
+    <!-- Avoid shipping reference XML doc files (e.g. KuGou.Net.xml) in Release publish outputs -->
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+    </PropertyGroup>
+
+    <!-- Safe NativeAOT size optimizations (preserves StackTraceSupport for crash diagnostics & ICU for CJK sorting) -->
+    <PropertyGroup Condition="'$(Configuration)' == 'Release' And '$(PublishAot)' == 'true'">
+        <OptimizationPreference>Size</OptimizationPreference>
+        <IlcFoldIdenticalMethodBodies>true</IlcFoldIdenticalMethodBodies>
+        <StripSymbols>true</StripSymbols>
+        <DebugType>None</DebugType>
+        <DebugSymbols>false</DebugSymbols>
+        <EventSourceSupport>false</EventSourceSupport>
+        <UseSystemResourceKeys>true</UseSystemResourceKeys>
+        <DebuggerSupport>false</DebuggerSupport>
+        <HttpActivityPropagationSupport>false</HttpActivityPropagationSupport>
+        <MetadataUpdaterSupport>false</MetadataUpdaterSupport>
+        <EnableUnsafeBinaryFormatterSerialization>false</EnableUnsafeBinaryFormatterSerialization>
+    </PropertyGroup>
+
     <!-- Prefer the target RID; use the host OS only for RID-less local builds. -->
     <PropertyGroup Condition="$([System.String]::Copy('$(RuntimeIdentifier)').StartsWith('linux-')) Or ('$(RuntimeIdentifier)' == '' And $([MSBuild]::IsOSPlatform('Linux')))">
         <UseSystemSqlite>true</UseSystemSqlite>
         <DefineConstants>$(DefineConstants);KUGOU_SYSTEM_SQLITE</DefineConstants>
     </PropertyGroup>
 
-    <PropertyGroup Condition="$([System.String]::Copy('$(TargetFramework)').Contains('-windows'))">
+    <PropertyGroup Condition="$([System.String]::Copy('$(TargetFramework)').Contains('-windows')) Or $([System.String]::Copy('$(RuntimeIdentifier)').StartsWith('win-')) Or ('$(RuntimeIdentifier)' == '' And $([MSBuild]::IsOSPlatform('Windows')))">
         <DefineConstants>$(DefineConstants);KUGOU_WINDOWS</DefineConstants>
     </PropertyGroup>
-    
 
-    <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('OSX'))">
+    <PropertyGroup Condition="$([System.String]::Copy('$(RuntimeIdentifier)').StartsWith('osx-')) Or ('$(RuntimeIdentifier)' == '' And $([MSBuild]::IsOSPlatform('OSX')))">
         <DefineConstants>$(DefineConstants);KUGOU_MACOS</DefineConstants>
     </PropertyGroup>
 
-    <PropertyGroup Condition="!$([MSBuild]::IsOSPlatform('Windows')) and !$([MSBuild]::IsOSPlatform('OSX'))">
+    <PropertyGroup Condition="$([System.String]::Copy('$(RuntimeIdentifier)').StartsWith('linux-')) Or ('$(RuntimeIdentifier)' == '' And !$([MSBuild]::IsOSPlatform('Windows')) And !$([MSBuild]::IsOSPlatform('OSX')))">
         <DefineConstants>$(DefineConstants);KUGOU_LINUX</DefineConstants>
     </PropertyGroup>
 
     <ItemGroup>
-        <AvaloniaResource Include="Assets\**"/>
+        <AvaloniaResource Include="Assets\**" Exclude="Assets\**\*.svg;Assets\Test.ico"/>
+        <EmbeddedResource Include="Shaders\SukiAmbientBubble.sksl" />
     </ItemGroup>
 
     <ItemGroup>
@@ -70,10 +90,10 @@
         <PackageReference Include="Serilog.Sinks.Console"/>
         <PackageReference Include="Serilog.Sinks.Debug"/>
         <PackageReference Include="Serilog.Sinks.File" />
-        <PackageReference Include="SukiUI"/>
-        <PackageReference Include="Svg.Controls.Skia.Avalonia"/>
         <PackageReference Include="System.Security.Cryptography.ProtectedData"/>
         <PackageReference Include="Tmds.DBus.Protocol"/>
+        <PackageReference Include="Vela.Avalonia" />
+        <PackageReference Include="Vela.Avalonia.Charts" />
         <PackageReference Include="Velopack" />
         <PackageReference Include="ZLinq" />
         <PackageReference Include="z440.atl.core" />
@@ -84,9 +104,10 @@
         <ProjectReference Include="..\..\Libraries\AvaloniaLyrics\AvaloniaLyrics.csproj"/>
         <ProjectReference Include="..\..\Libraries\SimpleAudio\SimpleAudio.csproj"/>
         <ProjectReference Include="..\..\Libraries\KuGou.Net\KuGou.Net.csproj"/>
+        <ProjectReference Include="..\..\Libraries\KugouPlayer.ListeningHistory\KugouPlayer.ListeningHistory.csproj"/>
     </ItemGroup>
-    <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
-        <Content Include="Assets\*.ico" CopyToOutputDirectory="PreserveNewest" />
+    <ItemGroup Condition="$([System.String]::Copy('$(TargetFramework)').Contains('-windows')) Or $([System.String]::Copy('$(RuntimeIdentifier)').StartsWith('win-')) Or ('$(RuntimeIdentifier)' == '' And $([MSBuild]::IsOSPlatform('Windows')))">
+        <Content Include="Assets\*.ico" Exclude="Assets\Test.ico" CopyToOutputDirectory="PreserveNewest" />
         <Content Include="Native\KugouTaskbarNative.dll"
                  CopyToOutputDirectory="PreserveNewest"
                  CopyToPublishDirectory="PreserveNewest"
@@ -95,7 +116,8 @@
         <Content Include="Native\KugouTaskbarLyrics.exe"
                  CopyToOutputDirectory="PreserveNewest"
                  CopyToPublishDirectory="PreserveNewest"
-                 TargetPath="KugouTaskbarLyrics.exe" />
+                 TargetPath="KugouTaskbarLyrics.exe"
+                 Condition="Exists('Native\KugouTaskbarLyrics.exe')" />
     </ItemGroup>
 
     <ItemGroup Condition="Exists('Native/kugou-wayland-lyrics') And ($([System.String]::Copy('$(RuntimeIdentifier)').StartsWith('linux-')) Or ('$(RuntimeIdentifier)' == '' And $([MSBuild]::IsOSPlatform('Linux'))))">
@@ -128,7 +150,7 @@
             <DependentUpon>LoginControl.axaml</DependentUpon>
         </Compile>
         <Compile Update="Views\SettingView.axaml.cs">
-            <DependentUpon>UserView.axaml</DependentUpon>
+            <DependentUpon>SettingView.axaml</DependentUpon>
         </Compile>
         <Compile Update="Views\SingerView.axaml.cs">
             <DependentUpon>SingerView.axaml</DependentUpon>
@@ -149,9 +171,6 @@
         <Compile Update="Views\NowPlayingView.axaml.cs">
           <DependentUpon>NowPlayingView.axaml</DependentUpon>
           <SubType>Code</SubType>
-        </Compile>
-        <Compile Update="Views\NowPlayingView.MoreFlyout.cs">
-          <DependentUpon>NowPlayingView.axaml</DependentUpon>
         </Compile>
         <Compile Update="Controls\TrackPlaylistSearchDialog.axaml.cs">
           <DependentUpon>TrackPlaylistSearchDialog.axaml</DependentUpon>

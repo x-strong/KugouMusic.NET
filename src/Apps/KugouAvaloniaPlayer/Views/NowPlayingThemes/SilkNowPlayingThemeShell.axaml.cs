@@ -1,8 +1,9 @@
+using System;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Media;
 using AvaloniaSilkEffects;
 using KugouAvaloniaPlayer.Models;
+using KugouAvaloniaPlayer.ViewModels;
 
 namespace KugouAvaloniaPlayer.Views.NowPlayingThemes;
 
@@ -11,6 +12,7 @@ public partial class SilkNowPlayingThemeShell : UserControl
 {
     public static readonly StyledProperty<NowPlayingThemePreset> PresetProperty =
         AvaloniaProperty.Register<SilkNowPlayingThemeShell, NowPlayingThemePreset>(nameof(Preset), NowPlayingThemePreset.Sonnet);
+    private readonly NowPlayingImmersiveFlyoutGuard _settingsFlyoutGuard;
     private bool _initialized;
 
     public NowPlayingThemePreset Preset
@@ -27,8 +29,27 @@ public partial class SilkNowPlayingThemeShell : UserControl
     public SilkNowPlayingThemeShell()
     {
         InitializeComponent();
+        _settingsFlyoutGuard = new NowPlayingImmersiveFlyoutGuard(SettingsButton);
+        DataContextChanged += OnDataContextChanged;
         _initialized = true;
         ApplyPreset();
+    }
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        _settingsFlyoutGuard.Attach(DataContext as NowPlayingViewModel);
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        _settingsFlyoutGuard.Detach();
+        base.OnDetachedFromVisualTree(e);
+    }
+
+    private void OnDataContextChanged(object? sender, EventArgs e)
+    {
+        _settingsFlyoutGuard.Attach(DataContext as NowPlayingViewModel);
     }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
@@ -41,9 +62,9 @@ public partial class SilkNowPlayingThemeShell : UserControl
     {
         var (style, title) = Preset switch
         {
-            NowPlayingThemePreset.Lumiere => ("Lumiere", "绘光 背景"),
-            NowPlayingThemePreset.Tempera => ("Tempera", "凝彩 背景"),
-            _ => ("Sonnet", "Sonnet 背景"),
+            NowPlayingThemePreset.Lumiere => ("Lumiere", "绘光 设置"),
+            NowPlayingThemePreset.Tempera => ("Tempera", "凝彩 设置"),
+            _ => ("Sonnet", "Sonnet 设置"),
         };
         ControlBar.Classes.Remove("Lumiere");
         ControlBar.Classes.Remove("Tempera");
@@ -51,9 +72,5 @@ public partial class SilkNowPlayingThemeShell : UserControl
         ControlBar.Classes.Add(style);
         SettingsTitle.Text = title;
         ToolTip.SetTip(SettingsButton, title);
-        SettingsGlass.Background = SettingsButtonGlass.Background =
-            Brush.Parse(Preset == NowPlayingThemePreset.Tempera ? "#E509090B" : "#E5121928");
-        LatentSelectionDot.Background = CoverSelectionDot.Background =
-            Brush.Parse(Preset == NowPlayingThemePreset.Tempera ? "#FFF4F4F5" : "#FF8EA0C6");
     }
 }

@@ -39,6 +39,7 @@ public class KugouWindow : Window
                 : WindowDecorations.BorderOnly;
         ExtendClientAreaToDecorationsHint = true;
         ExtendClientAreaTitleBarHeightHint = -1;
+        WindowDrawnDecorations.SetTitleBarDecorations(this, TitleBarDecorations.None);
     }
 
     /// <summary>
@@ -99,6 +100,9 @@ public class KugouWindow : Window
         WindowDecorations = useFullDecorations
             ? WindowDecorations.Full
             : WindowDecorations.BorderOnly;
+        WindowDrawnDecorations.SetTitleBarDecorations(
+            this,
+            useFullDecorations ? TitleBarDecorations.All : TitleBarDecorations.None);
     }
 
     public void ToggleFullScreen()
@@ -312,8 +316,19 @@ public class KugouWindow : Window
 
         nint Hook(nint hwnd, uint message, nint wParam, nint lParam, ref bool handled)
         {
-            if (message != wmNcHitTest || !maximizeButton.IsVisible)
+            if (message != wmNcHitTest)
                 return 0;
+
+            if (!maximizeButton.IsEffectivelyVisible)
+            {
+                if (pointerOnButton && pointerOverProperty is not null)
+                {
+                    pointerOnButton = false;
+                    pointerOverProperty.SetValue(maximizeButton, false);
+                }
+
+                return 0;
+            }
 
             var packed = IntPtr.Size == 4 ? lParam.ToInt32() : (int)(lParam.ToInt64() & 0xffffffff);
             var screenPoint = new PixelPoint((short)(packed & 0xffff), (short)(packed >> 16));

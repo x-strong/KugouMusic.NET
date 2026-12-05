@@ -2,7 +2,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="KugouAvaloniaPlayer.App"
              xmlns:local="using:KugouAvaloniaPlayer"
-             xmlns:suki="https://github.com/kikipoulet/SukiUI"
+             xmlns:vela="using:Vela.Avalonia"
+             xmlns:velaControls="using:Vela.Avalonia.Controls"
              xmlns:converters="clr-namespace:KugouAvaloniaPlayer.Converters"
              RequestedThemeVariant="Default">
 
@@ -11,8 +12,10 @@
     </Application.DataTemplates>
 
     <Application.Styles>
-        <suki:SukiTheme ThemeColor="Blue" />
-        <Style Selector="TemplatedControl">
+        <FluentTheme />
+        <vela:VelaTheme Accent="Blue" />
+        <StyleInclude Source="avares://KugouAvaloniaPlayer/Styles/VelaCompatResources.axaml" />
+        <Style Selector=":is(TemplatedControl)">
             <Setter Property="FontFamily" Value="{DynamicResource AppDefaultFontFamily}" />
         </Style>
         <Style Selector="TextBlock">
@@ -21,18 +24,12 @@
         <Style Selector="SelectableTextBlock">
             <Setter Property="FontFamily" Value="{DynamicResource AppDefaultFontFamily}" />
         </Style>
-        <StyleInclude Source="avares://KugouAvaloniaPlayer/Styles/SukiMainHostCustomBackground.axaml" />
-        <StyleInclude Source="avares://KugouAvaloniaPlayer/Styles/KugouSideMenu.axaml" />
         <StyleInclude Source="avares://KugouAvaloniaPlayer/Styles/SliderPlayer.axaml" />
-        <StyleInclude Source="avares://KugouAvaloniaPlayer/Styles/SegmentedStyles.axaml" />
         <StyleInclude Source="avares://KugouAvaloniaPlayer/Styles/GorgeousThemeSwitch.axaml" />
-        <StyleInclude Source="avares://KugouAvaloniaPlayer/Styles/ThemeSvgIconStyles.axaml" />
         <StyleInclude Source="avares://AvaloniaLyrics/Themes/AvaloniaLyrics.axaml" />
         <StyleInclude Source="avares://KugouAvaloniaPlayer/Styles/SongListStyles.axaml" />
         <StyleInclude Source="avares://KugouAvaloniaPlayer/Styles/MediaCardStyles.axaml" />
-        <StyleInclude Source="avares://KugouAvaloniaPlayer/Styles/NowPlayingGlassStyles.axaml" />
-
-        <!-- 全局直角：覆盖 SukiUI 主题与标准控件的默认圆角 -->
+        <!-- 全局直角：覆盖 Vela 主题与标准控件的默认圆角 -->
         <Style Selector="Border">
             <Setter Property="CornerRadius" Value="0" />
         </Style>
@@ -42,27 +39,17 @@
         <Style Selector="TextBox">
             <Setter Property="CornerRadius" Value="0" />
         </Style>
-        <Style Selector="suki|GlassCard">
+        <Style Selector="velaControls|VelaGlassCard">
             <Setter Property="CornerRadius" Value="0" />
         </Style>
-        <Style Selector="ToolTip">
-            <Setter Property="Template">
-                <ControlTemplate>
-                    <Border Background="{TemplateBinding Background}"
-                            BoxShadow="{DynamicResource SukiPopupShadow}"
-                            Margin="{TemplateBinding Margin}"
-                            CornerRadius="0">
-                        <ContentPresenter Margin="{TemplateBinding Padding}"
-                                          Content="{TemplateBinding Content}"
-                                          ContentTemplate="{TemplateBinding ContentTemplate}" />
-                    </Border>
-                </ControlTemplate>
-            </Setter>
+        <Style Selector="velaControls|VelaLiquidGlass">
+            <Setter Property="CornerRadius" Value="0" />
         </Style>
     </Application.Styles>
 
     <Application.Resources>
         <FontFamily x:Key="AppDefaultFontFamily">$Default</FontFamily>
+        <FontFamily x:Key="ContentControlThemeFontFamily">$Default</FontFamily>
         <converters:SecondsToMinutesSecondsConverter x:Key="SecondsToTimeConverter" />
         <converters:CountdownTextConverter x:Key="CountdownTextConverter" />
         <converters:CountdownEnabledConverter x:Key="CountdownEnabledConverter" />

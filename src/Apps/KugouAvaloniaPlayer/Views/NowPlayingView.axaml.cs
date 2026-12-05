@@ -34,6 +34,7 @@ public partial class NowPlayingView : UserControl
     public NowPlayingView()
     {
         InitializeComponent();
+        Root.IsVisible = false;
         InitializePerformanceDiagnostics();
         DataContextChanged += OnDataContextChanged;
         BackgroundSourceImage.PropertyChanged += OnBackgroundSourceImagePropertyChanged;
@@ -43,7 +44,7 @@ public partial class NowPlayingView : UserControl
     {
         base.OnAttachedToVisualTree(e);
         HookViewModel();
-        SynchronizeThemeContent();
+        SynchronizeThemeContent(immediate: true);
         LayoutUpdated += OnLayoutUpdated;
         UpdateSharedBackgroundFrame();
         _performanceTimer?.Start();
@@ -63,6 +64,9 @@ public partial class NowPlayingView : UserControl
 
     private void OnLayoutUpdated(object? sender, EventArgs e)
     {
+        if (!IsVisible || !Root.IsVisible)
+            return;
+
         UpdateSharedBackgroundFrame();
     }
 
@@ -142,6 +146,13 @@ public partial class NowPlayingView : UserControl
             }
 
             SynchronizeThemeContent();
+            return;
+        }
+
+        if (e.PropertyName == nameof(NowPlayingViewModel.IsImmersiveModeEnabled))
+        {
+            if (_nowPlayingViewModel is { IsOpen: true, IsImmersiveModeEnabled: true })
+                RequestSurfaceFocus();
             return;
         }
 
@@ -252,12 +263,23 @@ public partial class NowPlayingView : UserControl
         _cachedBlurredBackground = null;
     }
 
-    private void SynchronizeThemeContent()
+    private void SynchronizeThemeContent(bool immediate = false)
     {
         if (_nowPlayingViewModel?.IsOpen == true)
         {
             CancelPendingThemeUnload();
+            Root.IsVisible = true;
             LoadThemeContent();
+            UpdateSharedBackgroundFrame();
+            RequestSurfaceFocus();
+            return;
+        }
+
+        if (immediate)
+        {
+            CancelPendingThemeUnload();
+            ClearThemeContent();
+            Root.IsVisible = false;
             return;
         }
 
@@ -311,7 +333,10 @@ public partial class NowPlayingView : UserControl
             {
                 if (ReferenceEquals(_themeUnloadCancellation, cancellation) &&
                     _nowPlayingViewModel?.IsOpen != true)
+                {
                     ClearThemeContent();
+                    Root.IsVisible = false;
+                }
             });
         }
         catch (OperationCanceledException)
@@ -331,6 +356,15 @@ public partial class NowPlayingView : UserControl
         var cancellation = _themeUnloadCancellation;
         _themeUnloadCancellation = null;
         cancellation?.Cancel();
+    }
+
+    private void RequestSurfaceFocus()
+    {
+        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            if (_nowPlayingViewModel?.IsOpen == true && IsEffectivelyVisible)
+                Focus();
+        }, Avalonia.Threading.DispatcherPriority.Input);
     }
 
     private void ClearThemeContent()
