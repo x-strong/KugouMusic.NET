@@ -74,7 +74,7 @@ jobs:
           VERSION=${GITHUB_REF_NAME#v}
 
           EXE_NAME="KugouAvaloniaPlayer.exe"
-          ICON_PATH="./src/Apps/KugouAvaloniaPlayer/Assets/Test.ico"
+          ICON_PATH="./src/Apps/KugouAvaloniaPlayer/Assets/ka-music.ico"
 
           # Generate Windows MSI installer.
           # The MSI is patched below to allow selecting the installation directory.
