@@ -123,14 +123,24 @@ internal sealed class NowPlayingImmersiveFlyoutGuard
 
     private void OnPopupTopLevelKeyDown(object? sender, KeyEventArgs e)
     {
+        var isSeekKey = e.Key is Key.Left or Key.Right;
         if (e.Handled ||
-            e.Key != Key.I ||
+            (e.Key != Key.I && !isSeekKey) ||
             e.KeyModifiers != KeyModifiers.None ||
             _viewModel is not { IsOpen: true })
             return;
 
-        if (_hookedPopupTopLevel?.FocusManager?.GetFocusedElement() is TextBox)
+        if (_hookedPopupTopLevel?.FocusManager?.GetFocusedElement() is TextBox or Slider)
             return;
+
+        if (isSeekKey)
+        {
+            _viewModel.Player.SeekBy(e.Key == Key.Left
+                ? -PlayerViewModel.ArrowSeekSeconds
+                : PlayerViewModel.ArrowSeekSeconds);
+            e.Handled = true;
+            return;
+        }
 
         if (_viewModel.ToggleImmersiveModeCommand.CanExecute(null))
         {

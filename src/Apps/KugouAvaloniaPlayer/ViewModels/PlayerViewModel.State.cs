@@ -103,6 +103,23 @@ public partial class PlayerViewModel
             return;
 
         IsDraggingProgress = false;
+        SeekCore(targetSeconds);
+    }
+
+    public void SeekBy(double deltaSeconds)
+    {
+        if (CurrentPlayingSong is null ||
+            _player.IsStopped ||
+            _player.IsActiveLiveStream ||
+            TotalDurationSeconds <= 0 ||
+            IsDraggingProgress)
+            return;
+
+        SeekCore(CurrentPositionSeconds + deltaSeconds);
+    }
+
+    private void SeekCore(double targetSeconds)
+    {
         var clamped = ClampSeekSeconds(targetSeconds);
         ResetPlaybackWatchdog();
         SetCurrentPositionSilently(clamped);

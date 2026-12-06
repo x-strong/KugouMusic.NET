@@ -179,6 +179,7 @@ xattr -dr com.apple.quarantine /Applications/KugouAvaloniaPlayer.app
 
 - 在线歌曲播放
 - 播放队列管理
+- 播放/暂停状态下使用左右方向键快退/快进 5 秒
 - 下一首播放 / 随机模式
 - 热切播放音质
 - 10 段均衡器，支持预设与自定义

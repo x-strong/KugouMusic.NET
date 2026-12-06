@@ -21,6 +21,8 @@ namespace KugouAvaloniaPlayer.ViewModels;
 
 public partial class PlayerViewModel : ViewModelBase, IPlaybackCommands, IDisposable
 {
+    public const double ArrowSeekSeconds = 5;
+
     private const int MaxConsecutiveFailures = 5;
     private const float VolumeStep = 0.05f;
     private static readonly string[] PlaybackSpeedOptionLabels = ["0.5x", "0.75x", "1x", "1.25x", "1.5x", "2x"];

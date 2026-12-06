@@ -88,6 +88,22 @@ public partial class MainWindow : KugouWindow
             return;
         }
 
+        if (e.Key is Key.Left or Key.Right)
+        {
+            if (!_isDialogOpen &&
+                !SearchPalette.IsPaletteOpen &&
+                !IsTextInputFocused() &&
+                FocusManager?.GetFocusedElement() is not Slider)
+            {
+                vm.Player.SeekBy(e.Key == Key.Left
+                    ? -PlayerViewModel.ArrowSeekSeconds
+                    : PlayerViewModel.ArrowSeekSeconds);
+                e.Handled = true;
+            }
+
+            return;
+        }
+
         if (e.Key != Key.Escape)
             return;
 
