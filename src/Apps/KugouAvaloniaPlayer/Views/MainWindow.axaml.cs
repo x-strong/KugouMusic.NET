@@ -15,6 +15,7 @@ using KugouAvaloniaPlayer.Models;
 using KugouAvaloniaPlayer.Services;
 using KugouAvaloniaPlayer.ViewModels;
 using KugouAvaloniaPlayer.Controls;
+using KugouAvaloniaPlayer.Views.NowPlayingThemes;
 using Vela.Avalonia.Controls;
 using Size = Avalonia.Size;
 
@@ -89,16 +90,31 @@ public partial class MainWindow : KugouWindow
             return;
         }
 
-        if (e.Key is Key.Left or Key.Right)
+        if (e.Key is Key.Left or Key.Right or Key.Up or Key.Down)
         {
             if (!_isDialogOpen &&
                 !SearchPalette.IsPaletteOpen &&
                 !IsTextInputFocused() &&
                 FocusManager?.GetFocusedElement() is not Slider)
             {
-                vm.Player.SeekBy(e.Key == Key.Left
-                    ? -PlayerViewModel.ArrowSeekSeconds
-                    : PlayerViewModel.ArrowSeekSeconds);
+                switch (e.Key)
+                {
+                    case Key.Left:
+                        vm.Player.SeekBy(-PlayerViewModel.ArrowSeekSeconds);
+                        break;
+                    case Key.Right:
+                        vm.Player.SeekBy(PlayerViewModel.ArrowSeekSeconds);
+                        break;
+                    case Key.Up:
+                        if (vm.Player.ChangeVolumeByArrow(PlayerViewModel.ArrowVolumeStep))
+                            ShowKeyboardVolumeIndicator(vm.NowPlaying.IsOpen);
+                        break;
+                    case Key.Down:
+                        if (vm.Player.ChangeVolumeByArrow(-PlayerViewModel.ArrowVolumeStep))
+                            ShowKeyboardVolumeIndicator(vm.NowPlaying.IsOpen);
+                        break;
+                }
+
                 e.Handled = true;
             }
 
@@ -162,6 +178,30 @@ public partial class MainWindow : KugouWindow
     private bool IsTextInputFocused()
     {
         return FocusManager?.GetFocusedElement() is TextBox;
+    }
+
+    private void ShowKeyboardVolumeIndicator(bool nowPlayingOpen)
+    {
+        if (nowPlayingOpen)
+        {
+            foreach (var visual in this.GetVisualDescendants())
+            {
+                if (visual is StandardNowPlayingThemeView { IsEffectivelyVisible: true } theme)
+                {
+                    theme.ShowVolumeIndicator();
+                    return;
+                }
+            }
+        }
+
+        foreach (var visual in this.GetVisualDescendants())
+        {
+            if (visual is VolumeMorphButton { IsEffectivelyVisible: true } volumeButton)
+            {
+                volumeButton.ShowTemporarily();
+                return;
+            }
+        }
     }
 
     private void ApplyLinuxSystemWindowDecorationsFallback()

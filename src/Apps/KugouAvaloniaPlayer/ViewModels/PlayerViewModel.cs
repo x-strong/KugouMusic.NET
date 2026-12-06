@@ -22,9 +22,10 @@ namespace KugouAvaloniaPlayer.ViewModels;
 public partial class PlayerViewModel : ViewModelBase, IPlaybackCommands, IDisposable
 {
     public const double ArrowSeekSeconds = 5;
+    public const float ArrowVolumeStep = 0.05f;
 
     private const int MaxConsecutiveFailures = 5;
-    private const float VolumeStep = 0.05f;
+    private const float VolumeStep = ArrowVolumeStep;
     private static readonly string[] PlaybackSpeedOptionLabels = ["0.5x", "0.75x", "1x", "1.25x", "1.5x", "2x"];
     private const double AnalysisWindowSec = 15.0;
     private const double FallbackMixDurationSec = 6.8;
@@ -259,6 +260,15 @@ public partial class PlayerViewModel : ViewModelBase, IPlaybackCommands, IDispos
     public void DecreaseVolume()
     {
         ChangeVolume(-VolumeStep);
+    }
+
+    public bool ChangeVolumeByArrow(float delta)
+    {
+        if (!CanUseArrowPlaybackControls)
+            return false;
+
+        ChangeVolume(delta);
+        return true;
     }
 
     public void Dispose()

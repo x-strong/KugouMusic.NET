@@ -257,4 +257,9 @@ public partial class StandardNowPlayingThemeView : UserControl
         _playerViewModel.MusicVolume = Math.Clamp((float)(_playerViewModel.MusicVolume + 0.05f * e.Delta.Y), 0f, 1f);
         e.Handled = true;
     }
+
+    public void ShowVolumeIndicator()
+    {
+        _volumeFlyoutGuard.ShowFlyout();
+    }
 }

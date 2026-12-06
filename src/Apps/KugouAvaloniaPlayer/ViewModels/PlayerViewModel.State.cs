@@ -106,13 +106,16 @@ public partial class PlayerViewModel
         SeekCore(targetSeconds);
     }
 
+    private bool CanUseArrowPlaybackControls =>
+        CurrentPlayingSong is not null &&
+        !_player.IsStopped &&
+        !_player.IsActiveLiveStream &&
+        TotalDurationSeconds > 0 &&
+        !IsDraggingProgress;
+
     public void SeekBy(double deltaSeconds)
     {
-        if (CurrentPlayingSong is null ||
-            _player.IsStopped ||
-            _player.IsActiveLiveStream ||
-            TotalDurationSeconds <= 0 ||
-            IsDraggingProgress)
+        if (!CanUseArrowPlaybackControls)
             return;
 
         SeekCore(CurrentPositionSeconds + deltaSeconds);

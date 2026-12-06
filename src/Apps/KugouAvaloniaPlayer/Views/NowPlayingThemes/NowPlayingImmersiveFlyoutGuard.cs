@@ -3,6 +3,7 @@ using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
+using Avalonia.Threading;
 using KugouAvaloniaPlayer.ViewModels;
 
 namespace KugouAvaloniaPlayer.Views.NowPlayingThemes;
@@ -13,10 +14,13 @@ namespace KugouAvaloniaPlayer.Views.NowPlayingThemes;
 /// </summary>
 internal sealed class NowPlayingImmersiveFlyoutGuard
 {
+    private static readonly TimeSpan IndicatorHideDelay = TimeSpan.FromMilliseconds(1400);
+
     private readonly Button _triggerButton;
     private NowPlayingViewModel? _viewModel;
     private FlyoutBase? _hookedFlyout;
     private TopLevel? _hookedPopupTopLevel;
+    private DispatcherTimer? _hideTimer;
 
     public NowPlayingImmersiveFlyoutGuard(Button triggerButton)
     {
@@ -52,9 +56,35 @@ internal sealed class NowPlayingImmersiveFlyoutGuard
         _viewModel = null;
     }
 
+    public void ShowFlyout()
+    {
+        var flyout = _triggerButton.Flyout;
+        if (flyout == null)
+            return;
+
+        _hideTimer?.Stop();
+        if (!flyout.IsOpen)
+            flyout.ShowAt(_triggerButton);
+
+        _hideTimer ??= CreateHideTimer();
+        _hideTimer.Start();
+    }
+
     public void HideFlyout()
     {
+        _hideTimer?.Stop();
         _triggerButton.Flyout?.Hide();
+    }
+
+    private DispatcherTimer CreateHideTimer()
+    {
+        var timer = new DispatcherTimer { Interval = IndicatorHideDelay };
+        timer.Tick += (_, _) =>
+        {
+            timer.Stop();
+            HideFlyout();
+        };
+        return timer;
     }
 
     private void HookFlyout()
@@ -124,8 +154,9 @@ internal sealed class NowPlayingImmersiveFlyoutGuard
     private void OnPopupTopLevelKeyDown(object? sender, KeyEventArgs e)
     {
         var isSeekKey = e.Key is Key.Left or Key.Right;
+        var isVolumeKey = e.Key is Key.Up or Key.Down;
         if (e.Handled ||
-            (e.Key != Key.I && !isSeekKey) ||
+            (e.Key != Key.I && !isSeekKey && !isVolumeKey) ||
             e.KeyModifiers != KeyModifiers.None ||
             _viewModel is not { IsOpen: true })
             return;
@@ -138,6 +169,17 @@ internal sealed class NowPlayingImmersiveFlyoutGuard
             _viewModel.Player.SeekBy(e.Key == Key.Left
                 ? -PlayerViewModel.ArrowSeekSeconds
                 : PlayerViewModel.ArrowSeekSeconds);
+            e.Handled = true;
+            return;
+        }
+
+        if (isVolumeKey)
+        {
+            if (_viewModel.Player.ChangeVolumeByArrow(e.Key == Key.Up
+                    ? PlayerViewModel.ArrowVolumeStep
+                    : -PlayerViewModel.ArrowVolumeStep))
+                ShowFlyout();
+
             e.Handled = true;
             return;
         }

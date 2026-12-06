@@ -81,6 +81,7 @@ public partial class VolumeMorphButton : UserControl
     private const double DefaultRailHeight = 110.0;
     private const double OverscrollLimitPx = 18.0;
     private static readonly TimeSpan CollapseGraceDelay = TimeSpan.FromMilliseconds(190);
+    private static readonly TimeSpan KeyboardIndicatorDelay = TimeSpan.FromMilliseconds(1400);
 
     public static readonly StyledProperty<double> VolumeProperty =
         AvaloniaProperty.Register<VolumeMorphButton, double>(
@@ -246,6 +247,12 @@ public partial class VolumeMorphButton : UserControl
     {
         CancelCollapseTimer();
         SetCurrentValue(IsOpenProperty, true);
+    }
+
+    public void ShowTemporarily()
+    {
+        Open();
+        ScheduleCollapse(KeyboardIndicatorDelay);
     }
 
     public void Close()
@@ -655,12 +662,13 @@ public partial class VolumeMorphButton : UserControl
         MuteToggled?.Invoke(this, EventArgs.Empty);
     }
 
-    private void ScheduleCollapse()
+    private void ScheduleCollapse(TimeSpan? delay = null)
     {
         if (_isDraggingSlider || !IsOpen)
             return;
 
         _collapseTimer ??= CreateCollapseTimer();
+        _collapseTimer.Interval = delay ?? CollapseGraceDelay;
         _collapseTimer.Stop();
         _collapseTimer.Start();
     }
