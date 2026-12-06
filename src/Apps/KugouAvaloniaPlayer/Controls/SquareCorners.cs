@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using Avalonia;
@@ -22,6 +23,7 @@ public static class SquareCorners
     private static readonly Dictionary<Type, AvaloniaProperty[]> PropertyCache = new();
     private static readonly HashSet<Control> HookedRoots = new();
     private static readonly HashSet<Control> HookedGlassMenus = new();
+    private static readonly HashSet<Control> HookedToastHosts = new();
     private static long _lastApplyTicks;
 
     /// <summary>Hooks a window (or any control tree) so all corners stay square.</summary>
@@ -131,6 +133,33 @@ public static class SquareCorners
             ?.GetValue(tray) as Visual;
         if (flyout is not null)
             Apply(flyout);
+    }
+
+    /// <summary>Hooks a Vela toast host so newly created toast cards stay square.</summary>
+    [UnconditionalSuppressMessage("Trimming", "IL2075", Justification = "VelaToastHost is a pinned dependency with a private stack field.")]
+    public static void AttachVelaToastHost(VelaToastHost host)
+    {
+        if (host == null || !HookedToastHosts.Add(host))
+            return;
+        Attach(host);
+
+        var stack = typeof(VelaToastHost)
+            .GetField("_stack", BindingFlags.Instance | BindingFlags.NonPublic)
+            ?.GetValue(host) as Panel;
+        if (stack == null)
+            return;
+
+        stack.Children.CollectionChanged -= OnToastChildrenChanged;
+        stack.Children.CollectionChanged += OnToastChildrenChanged;
+    }
+
+    private static void OnToastChildrenChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        if (e.NewItems == null)
+            return;
+        foreach (var item in e.NewItems)
+            if (item is Visual visual)
+                Apply(visual);
     }
 
     /// <summary>Applies the local-value override to the element and its whole tree.</summary>
