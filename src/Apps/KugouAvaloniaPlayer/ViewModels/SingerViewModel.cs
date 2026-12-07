@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using ZLinq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -28,6 +29,7 @@ public partial class SingerViewModel : PageViewModelBase, IDisposable
     private readonly long _authorSingerId;
     private readonly ILogger<SingerViewModel> _logger;
     private readonly IMessenger _messenger;
+    private readonly PlayerViewModel _player;
     private readonly ArtistClient _artistClient;
     private readonly AlbumClient _albumClient;
     private readonly PlaylistClient _playlistClient;
@@ -81,6 +83,18 @@ public partial class SingerViewModel : PageViewModelBase, IDisposable
     [ObservableProperty]
     public partial string SingerAvatar { get; set; }
 
+    /// <summary>
+    /// 横幅封面：优先显示当前播放歌曲的海报，没有正在播放的歌曲时回退到歌手头像。
+    /// </summary>
+    public string? HeroCover => string.IsNullOrWhiteSpace(_player.CurrentPlayingSong?.Cover)
+        ? SingerAvatar
+        : _player.CurrentPlayingSong.Cover;
+
+    partial void OnSingerAvatarChanged(string value)
+    {
+        OnPropertyChanged(nameof(HeroCover));
+    }
+
     [ObservableProperty]
     public partial string SingerName { get; set; }
 
@@ -99,6 +113,7 @@ public partial class SingerViewModel : PageViewModelBase, IDisposable
         PlaylistClient playlistClient,
         IKugouToastManager toastManager,
         IMessenger messenger,
+        PlayerViewModel player,
         ILogger<SingerViewModel> logger,
         string authorId,
         string singerName)
@@ -108,11 +123,13 @@ public partial class SingerViewModel : PageViewModelBase, IDisposable
         _playlistClient = playlistClient;
         _toastManager = toastManager;
         _messenger = messenger;
+        _player = player;
         _logger = logger;
         _authorId = authorId;
         long.TryParse(authorId, out _authorSingerId);
         SingerName = singerName;
         SingerAvatar = "avares://KugouAvaloniaPlayer/Assets/default_singer.webp";
+        _player.PropertyChanged += OnPlayerPropertyChanged;
         _ = LoadSongsAsync();
     }
 
@@ -571,6 +588,12 @@ public partial class SingerViewModel : PageViewModelBase, IDisposable
         return author;
     }
 
+    private void OnPlayerPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(PlayerViewModel.CurrentPlayingSong))
+            OnPropertyChanged(nameof(HeroCover));
+    }
+
     private bool IsCurrentRequest(int requestVersion, int currentVersion)
     {
         return !_isDisposed && requestVersion == currentVersion;
@@ -582,6 +605,7 @@ public partial class SingerViewModel : PageViewModelBase, IDisposable
             return;
 
         _isDisposed = true;
+        _player.PropertyChanged -= OnPlayerPropertyChanged;
         Interlocked.Increment(ref _songRequestVersion);
         Interlocked.Increment(ref _albumRequestVersion);
         Interlocked.Increment(ref _albumSongsRequestVersion);

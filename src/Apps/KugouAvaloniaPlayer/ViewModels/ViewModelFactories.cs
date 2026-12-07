@@ -18,6 +18,7 @@ public sealed class SingerViewModelFactory(
     PlaylistClient playlistClient,
     IKugouToastManager toastManager,
     IMessenger messenger,
+    PlayerViewModel playerViewModel,
     ILogger<SingerViewModel> logger)
     : ISingerViewModelFactory
 {
@@ -29,6 +30,7 @@ public sealed class SingerViewModelFactory(
             playlistClient,
             toastManager,
             messenger,
+            playerViewModel,
             logger,
             authorId,
             singerName);
