@@ -94,6 +94,13 @@
             <Setter Property="Foreground" Value="{DynamicResource VelaAccentBrush}" />
             <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
+        <Style Selector="TextBlock.QueueSinger">
+            <Setter Property="Foreground" Value="{DynamicResource VelaTextSecondaryBrush}" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="TextBlock.QueueSinger:pointerover">
+            <Setter Property="Foreground" Value="{DynamicResource VelaAccentBrush}" />
+        </Style>
 
         <Style Selector="Button.QueueClearButton">
             <Setter Property="Background" Value="Transparent" />
@@ -258,9 +265,11 @@
                                                FontWeight="Medium"
                                                TextTrimming="CharacterEllipsis" />
                                     <TextBlock Text="{Binding Singer}"
+                                               Classes="QueueSinger"
                                                FontSize="{StaticResource VelaTextXs}"
                                                TextTrimming="CharacterEllipsis"
-                                               Foreground="{DynamicResource VelaTextSecondaryBrush}" />
+                                               Tapped="QueueSingerText_OnTapped"
+                                               DoubleTapped="QueueSingerText_OnDoubleTapped" />
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="3"

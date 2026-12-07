@@ -8,6 +8,8 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using CommunityToolkit.Mvvm.Input;
+using KuGou.Net.Abstractions.Models;
 using KugouAvaloniaPlayer.ViewModels;
 using Vela.Avalonia.Controls;
 using Vela.Avalonia.Tokens;
@@ -20,6 +22,7 @@ public partial class BottomPlaybackControl : UserControl
     private static readonly TimeSpan MiniPlayerHideDelay = TimeSpan.FromMilliseconds(220);
 
     private VelaContextMenu? _speedMenu;
+    private VelaContextMenu? _singerMenu;
     private MainWindowViewModel? _mainWindowVm;
     private NowPlayingViewModel? _nowPlayingVm;
     private VelaSurfaceMaterial? _appliedMaterial;
@@ -220,6 +223,69 @@ public partial class BottomPlaybackControl : UserControl
         e.Handled = true;
     }
 
+    private void BottomSingerText_OnPointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+            e.Handled = true;
+    }
+
+    private void BottomSingerText_OnPointerReleased(object? sender, PointerReleasedEventArgs e)
+    {
+        if (e.InitialPressMouseButton != MouseButton.Left)
+            return;
+
+        e.Handled = true;
+        _singerMenu?.Close();
+        _singerMenu = null;
+
+        var song = _mainWindowVm?.Player.DisplayedPlayingSong;
+        if (song is null)
+            return;
+
+        if (song.Singers.Count == 1)
+        {
+            ViewSinger(song.Singers[0]);
+            return;
+        }
+
+        if (song.Singers.Count > 1)
+        {
+            if (sender is not Control anchor)
+                return;
+
+            var command = new RelayCommand<SingerLite?>(ViewSinger);
+            var menu = new VelaContextMenu { MenuMinWidth = 196 };
+            _singerMenu = menu;
+            SquareCorners.AttachVelaMenu(menu);
+
+            foreach (var singer in song.Singers)
+            {
+                menu.Items.Add(new VelaMenuItem
+                {
+                    Header = string.IsNullOrWhiteSpace(singer.Name) ? "未知歌手" : singer.Name,
+                    Icon = KugouIcons.Singer,
+                    Command = command,
+                    CommandParameter = singer
+                });
+            }
+
+            menu.ShowAt(anchor, showAtPointer: false);
+            return;
+        }
+
+        if (!string.IsNullOrWhiteSpace(song.Singer))
+            ViewSinger(new SingerLite { Id = -1, Name = song.Singer });
+    }
+
+    private void ViewSinger(SingerLite? singer)
+    {
+        if (singer is null)
+            return;
+
+        this.FindAncestorOfType<VelaDrawerHost>()?.Close();
+        _mainWindowVm?.SongInteractions.NavigateToSinger(singer);
+    }
+
     private void QueueButton_OnClick(object? sender, RoutedEventArgs e)
     {
         if (DataContext is not MainWindowViewModel vm)
@@ -268,6 +334,8 @@ public partial class BottomPlaybackControl : UserControl
         }
         _speedMenu?.Close();
         _speedMenu = null;
+        _singerMenu?.Close();
+        _singerMenu = null;
         base.OnDetachedFromVisualTree(e);
     }
 

@@ -153,7 +153,7 @@ xattr -dr com.apple.quarantine /Applications/KugouAvaloniaPlayer.app
 - 发现歌单与推荐内容
 - 排行榜与榜单歌曲分页
 - 歌手详情页
-- 歌单歌曲列表中点击歌手名可直接进入歌手详情页
+- 点击歌手名可直接进入歌手详情页（支持歌单、播放队列和底部播放栏）
 - 搜索歌曲、歌单、专辑
 - 用户信息与 VIP 状态展示
 

@@ -22,8 +22,11 @@ public partial class PlaybackQueueControl : UserControl
     private const double DragStartThreshold = 6.0;
     private const double AutoScrollEdgeZone = 44.0;
     private const double MaxAutoScrollStep = 14.0;
+    private static readonly TimeSpan SingerTapDelay = TimeSpan.FromMilliseconds(220);
 
     private VelaContextMenu? _queueItemMenu;
+    private DispatcherTimer? _singerTapTimer;
+    private Action? _pendingSingerNavigation;
     private readonly DispatcherTimer _autoScrollTimer;
 
     private VelaListBoxItem? _pendingItemContainer;
@@ -83,6 +86,79 @@ public partial class PlaybackQueueControl : UserControl
         }
     }
 
+    private void QueueSingerText_OnTapped(object? sender, TappedEventArgs e)
+    {
+        if (sender is not Control anchor || anchor.DataContext is not SongItem song)
+            return;
+
+        Action? navigation = null;
+
+        if (song.Singers.Count == 1)
+        {
+            var only = song.Singers[0];
+            navigation = () => ViewSingerCommand.Execute(only);
+        }
+        else if (song.Singers.Count > 1)
+        {
+            navigation = () => ShowSingerPickerMenu(anchor, song);
+        }
+        else if (!string.IsNullOrWhiteSpace(song.Singer))
+        {
+            var localSinger = new SingerLite { Id = -1, Name = song.Singer };
+            navigation = () => ViewSingerCommand.Execute(localSinger);
+        }
+
+        if (navigation is null)
+            return;
+
+        _pendingSingerNavigation = navigation;
+        _singerTapTimer ??= new DispatcherTimer { Interval = SingerTapDelay };
+        _singerTapTimer.Tick -= SingerTapTimer_OnTick;
+        _singerTapTimer.Tick += SingerTapTimer_OnTick;
+        _singerTapTimer.Stop();
+        _singerTapTimer.Start();
+    }
+
+    private void QueueSingerText_OnDoubleTapped(object? sender, TappedEventArgs e)
+    {
+        CancelPendingSingerNavigation();
+    }
+
+    private void ShowSingerPickerMenu(Control anchor, SongItem song)
+    {
+        _queueItemMenu?.Close();
+        var menu = new VelaContextMenu { MenuMinWidth = 188 };
+        _queueItemMenu = menu;
+        SquareCorners.AttachVelaMenu(menu);
+
+        foreach (var singer in song.Singers)
+        {
+            menu.Items.Add(new VelaMenuItem
+            {
+                Header = string.IsNullOrWhiteSpace(singer.Name) ? "未知歌手" : singer.Name,
+                Icon = KugouIcons.Singer,
+                Command = ViewSingerCommand,
+                CommandParameter = singer
+            });
+        }
+
+        menu.ShowAt(anchor, showAtPointer: false);
+    }
+
+    private void SingerTapTimer_OnTick(object? sender, EventArgs e)
+    {
+        _singerTapTimer?.Stop();
+        var navigation = _pendingSingerNavigation;
+        _pendingSingerNavigation = null;
+        navigation?.Invoke();
+    }
+
+    private void CancelPendingSingerNavigation()
+    {
+        _singerTapTimer?.Stop();
+        _pendingSingerNavigation = null;
+    }
+
     private async Task ShowPlaylistDialogAsync(SongItem? song)
     {
         if (song != null && ViewModel is { } viewModel)
@@ -91,6 +167,8 @@ public partial class PlaybackQueueControl : UserControl
 
     private void QueueItemRoot_OnContextRequested(object? sender, ContextRequestedEventArgs e)
     {
+        CancelPendingSingerNavigation();
+
         if (sender is not Control target || target.DataContext is not SongItem song)
             return;
 
@@ -163,6 +241,7 @@ public partial class PlaybackQueueControl : UserControl
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
+        CancelPendingSingerNavigation();
         CancelDrag();
         _autoScrollTimer.Stop();
         _queueItemMenu?.Close();

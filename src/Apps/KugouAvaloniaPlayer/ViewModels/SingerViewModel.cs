@@ -25,6 +25,7 @@ public partial class SingerViewModel : PageViewModelBase, IDisposable
     private const string DefaultCardCover = "avares://KugouAvaloniaPlayer/Assets/default_listcard.webp";
 
     private readonly string _authorId;
+    private readonly long _authorSingerId;
     private readonly ILogger<SingerViewModel> _logger;
     private readonly IMessenger _messenger;
     private readonly ArtistClient _artistClient;
@@ -109,6 +110,7 @@ public partial class SingerViewModel : PageViewModelBase, IDisposable
         _messenger = messenger;
         _logger = logger;
         _authorId = authorId;
+        long.TryParse(authorId, out _authorSingerId);
         SingerName = singerName;
         SingerAvatar = "avares://KugouAvaloniaPlayer/Assets/default_singer.webp";
         _ = LoadSongsAsync();
@@ -243,7 +245,14 @@ public partial class SingerViewModel : PageViewModelBase, IDisposable
                     AlbumAudioId = item.AlbumAudioId,
                     AlbumName = item.AlbumName,
                     DurationSeconds = item.Duration / 1000.0,
-                    Cover = item.TransParam?.UnionCover
+                    Cover = item.TransParam?.UnionCover,
+                    Singers = _authorSingerId > 0
+                        ? [new SingerLite
+                        {
+                            Id = _authorSingerId,
+                            Name = string.IsNullOrWhiteSpace(item.SingerName) ? SingerName : item.SingerName
+                        }]
+                        : []
                 })
                 .ToList();
 

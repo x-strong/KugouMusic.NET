@@ -43,6 +43,13 @@
             <Setter Property="Opacity" Value="0" />
             <Setter Property="IsHitTestVisible" Value="False" />
         </Style>
+        <Style Selector="TextBlock.BottomSinger">
+            <Setter Property="Foreground" Value="{DynamicResource VelaTextSecondaryBrush}" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="TextBlock.BottomSinger:pointerover">
+            <Setter Property="Foreground" Value="{DynamicResource VelaAccentBrush}" />
+        </Style>
     </UserControl.Styles>
 
     <Grid>
@@ -124,10 +131,12 @@
                                                           FontSize="{StaticResource KaTextBodySm}"
                                                           Foreground="{DynamicResource VelaForegroundBrush}" />
                                 <TextBlock Text="{Binding Player.DisplayedPlayingSong.Singer, TargetNullValue='Ready'}"
+                                           Classes="BottomSinger"
                                            FontSize="{StaticResource VelaTextXs}"
                                            Width="200"
                                            TextTrimming="CharacterEllipsis"
-                                           Foreground="{DynamicResource VelaTextSecondaryBrush}" />
+                                           PointerPressed="BottomSingerText_OnPointerPressed"
+                                           PointerReleased="BottomSingerText_OnPointerReleased" />
                             </StackPanel>
                         </Grid>
                     </Button>

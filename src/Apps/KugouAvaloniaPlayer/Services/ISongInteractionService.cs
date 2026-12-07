@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls.Notifications;
+using Avalonia.Threading;
 using KuGou.Net.Abstractions.Models;
 using KuGou.Net.Clients;
 using KugouAvaloniaPlayer.ViewModels;
@@ -35,16 +36,26 @@ public sealed class SongInteractionService(
     IKugouToastManager toastManager) : ISongInteractionService {
     
     public void NavigateToSinger(SingerLite singer) {
-        if (singer.Id == -1 && !string.IsNullOrWhiteSpace(singer.Name))
-            MatchLocalSingersAsync(singer)
-                .ContinueWith(result => {
-                    if (!result.IsCompletedSuccessfully || result.Result is not { } matched)
-                        return;
-                    navigationService.NavigateTransient(
-                        singerViewModelFactory.Create(matched.Id.ToString(), matched.Name));
-                });
-        else
-            navigationService.NavigateTransient(singerViewModelFactory.Create(singer.Id.ToString(), singer.Name));
+        if (singer.Id == -1 && !string.IsNullOrWhiteSpace(singer.Name)) {
+            _ = NavigateToMatchedSingerAsync(singer);
+            return;
+        }
+
+        NavigateToSingerPage(singer.Id, singer.Name);
+    }
+
+    private async Task NavigateToMatchedSingerAsync(SingerLite singer) {
+        var matched = await MatchLocalSingersAsync(singer);
+        if (matched is null)
+            return;
+
+        await Dispatcher.UIThread.InvokeAsync(
+            () => NavigateToSingerPage(matched.Id, matched.Name));
+    }
+
+    private void NavigateToSingerPage(long singerId, string singerName) {
+        navigationService.NavigateTransient(
+            singerViewModelFactory.Create(singerId.ToString(), singerName));
     }
 
     public Task ShowAddToPlaylistDialogAsync(SongItem song) =>
@@ -87,7 +98,20 @@ public sealed class SongInteractionService(
             return null;
         }
 
-        // 弹窗让用户选择
+        // 名称精确匹配时直接返回，避免本地歌曲每次都弹选择框
+        var exact = results.FirstOrDefault(item =>
+            item.AuthorId > 0 &&
+            string.Equals(item.Name, singer.Name, StringComparison.OrdinalIgnoreCase));
+        if (exact is not null) {
+            return new SingerLite
+            {
+                Id = exact.AuthorId,
+                Name = exact.Name,
+                SingerPic = exact.Cover ?? ""
+            };
+        }
+
+        // 无精确匹配时弹窗让用户选择
         return await localSingerMatchService.MatchSingerAsync(singer, results);
     }
 
