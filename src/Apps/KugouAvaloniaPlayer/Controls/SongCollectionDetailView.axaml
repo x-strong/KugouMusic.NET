@@ -246,6 +246,23 @@
             <Setter Property="Foreground" Value="{DynamicResource VelaForegroundBrush}" />
         </Style>
 
+        <Style Selector="vela|VelaSelect.CollectionSearchControl,
+                         vela|VelaInput.CollectionSearchControl,
+                         vela|VelaButton.CollectionSearchControl">
+            <Setter Property="Height" Value="28" />
+            <Setter Property="MinHeight" Value="28" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+        <Style Selector="vela|VelaInput.CollectionSearchControl /template/ TextBox#PART_Input">
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+        <Style Selector="vela|VelaSelect.CollectionSearchControl /template/ TextBlock#PART_DisplayText">
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+        <Style Selector="vela|VelaButton.CollectionSearchControl /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+
         <Style Selector="TextBlock.TableHeading">
             <Setter Property="FontSize" Value="{StaticResource VelaTextXs}" />
             <Setter Property="FontWeight" Value="SemiBold" />
@@ -376,7 +393,7 @@
 
                     <!-- Unified Bottom Action Bar (all controls aligned to 40px pill height) -->
                     <Grid Grid.Row="1"
-                          ColumnDefinitions="Auto,*,Auto"
+                          ColumnDefinitions="Auto,*,Auto,Auto"
                           ColumnSpacing="12"
                           VerticalAlignment="Bottom">
                         <StackPanel Grid.Column="0"
@@ -447,7 +464,57 @@
                             </vela:VelaButton>
                         </StackPanel>
 
+                        <vela:VelaLiquidGlass Grid.Column="1"
+                                              Classes="HeroSegmentedGlass"
+                                              Height="40"
+                                              Padding="6"
+                                              CornerRadius="0"
+                                              BlurRadius="10"
+                                              BevelWidth="10"
+                                              Refraction="0.48"
+                                              Dispersion="0.25"
+                                              Specular="0.72"
+                                              VerticalAlignment="Center">
+                            <Grid ColumnDefinitions="Auto, *"
+                                  ColumnSpacing="6"
+                                  VerticalAlignment="Center">
+                                <vela:VelaSelect Classes="CollectionSearchControl"
+                                                 MinWidth="72"
+                                                 VerticalAlignment="Center"
+                                                 ItemsSource="{Binding #Root.SongFilterFields}"
+                                                 SelectedItem="{Binding #Root.SongFilterField, Mode=TwoWay}" />
+
+                                <vela:VelaInput Grid.Column="1"
+                                                x:Name="SongSearchBox"
+                                                Classes="CollectionSearchControl"
+                                                PlaceholderText="搜索歌曲、歌手或专辑"
+                                                LeadingIcon="{x:Static kc:KugouIcons.Search}"
+                                                IsClearable="True"
+                                                Text="{Binding #Root.SongSearchText, Mode=TwoWay}"
+                                                TemplateApplied="SongSearchBox_OnTemplateApplied"
+                                                behaviors:InteractionBehaviors.EnterKeyCommand="{Binding #Root.ApplySongFilterCommand}" />
+                            </Grid>
+                        </vela:VelaLiquidGlass>
+
                         <vela:VelaLiquidGlass Grid.Column="2"
+                                              Classes="HeroSegmentedGlass"
+                                              Height="40"
+                                              Padding="3"
+                                              CornerRadius="0"
+                                              BlurRadius="10"
+                                              BevelWidth="10"
+                                              Refraction="0.48"
+                                              Dispersion="0.25"
+                                              Specular="0.72"
+                                              VerticalAlignment="Center">
+                            <vela:VelaButton Classes="CollectionSearchControl"
+                                             Variant="Ghost"
+                                             VerticalAlignment="Center"
+                                             Command="{Binding #Root.ResetSongFilterCommand}"
+                                             Content="重置" />
+                        </vela:VelaLiquidGlass>
+
+                        <vela:VelaLiquidGlass Grid.Column="3"
                                               Classes="HeroSegmentedGlass"
                                               IsVisible="{Binding #Root.HasHeroDropdown}"
                                               Height="40"
@@ -481,7 +548,7 @@
                                   Variant="Plain"
                                   ShowSelectionIndicator="False"
                                   ShowDividers="False"
-                                  ItemsSource="{Binding #Root.Songs}"
+                                  ItemsSource="{Binding #Root.FilteredSongs}"
                                   behaviors:InteractionBehaviors.ScrollNearBottomCommand="{Binding #Root.LoadMoreCommand}"
                                   Padding="{Binding #Root.ListPadding}">
                     <vela:VelaListBox.Header>

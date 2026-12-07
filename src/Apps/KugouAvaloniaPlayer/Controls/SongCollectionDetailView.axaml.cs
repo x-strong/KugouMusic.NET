@@ -1,12 +1,16 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Threading.Tasks;
 using ZLinq;
 using System.Windows.Input;
 using Avalonia;
+using Avalonia.Collections;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
@@ -25,6 +29,12 @@ public partial class SongCollectionDetailView : UserControl
     private PlayerViewModel? _subscribedPlayer;
     private long _lastLocatedRequestSequence;
     private long _lastScrollToTopRequest;
+
+    private readonly AvaloniaList<SongItem> _filteredSongs = new();
+    private Control? _searchClearButton;
+    private string? _songFilterKeyword;
+    private string _songFilterField = "曲名";
+    private bool _hasSongFilter;
 
     public static readonly StyledProperty<string?> CoverProperty =
         AvaloniaProperty.Register<SongCollectionDetailView, string?>(nameof(Cover));
@@ -198,6 +208,8 @@ public partial class SongCollectionDetailView : UserControl
         ShowPlaylistDialogCommand = new AsyncRelayCommand<SongItem?>(ShowPlaylistDialogAsync);
         MatchLocalLyricsCommand = new AsyncRelayCommand<SongItem?>(MatchLocalLyricsAsync);
         ViewSingerCommand = new RelayCommand<SingerLite?>(ViewSinger);
+        ApplySongFilterCommand = new RelayCommand(ApplySongFilter);
+        ResetSongFilterCommand = new RelayCommand(ResetSongFilter);
         InitializeComponent();
         UpdateCurrentHeroBackground();
         UpdateLoadingIndicators();
@@ -211,6 +223,20 @@ public partial class SongCollectionDetailView : UserControl
     public ICommand ShowPlaylistDialogCommand { get; }
     public ICommand MatchLocalLyricsCommand { get; }
     public ICommand ViewSingerCommand { get; }
+    public ICommand ApplySongFilterCommand { get; }
+    public ICommand ResetSongFilterCommand { get; }
+
+    public IReadOnlyList<string> SongFilterFields { get; } = ["曲名", "歌手", "专辑"];
+
+    public string SongFilterField
+    {
+        get => _songFilterField;
+        set => _songFilterField = string.IsNullOrWhiteSpace(value) ? "曲名" : value;
+    }
+
+    public string SongSearchText { get; set; } = "";
+
+    public AvaloniaList<SongItem> FilteredSongs => _filteredSongs;
 
     public string? Cover
     {
@@ -560,6 +586,7 @@ public partial class SongCollectionDetailView : UserControl
         {
             DetachSongsCollectionChanged(change.OldValue as IEnumerable);
             AttachSongsCollectionChanged(change.NewValue as IEnumerable);
+            RefreshFilteredSongs();
             UpdateLoadingIndicators();
             SyncPlayingState();
             ScheduleLocateRequestedSong();
@@ -582,6 +609,7 @@ public partial class SongCollectionDetailView : UserControl
         if (Application.Current is { } app)
             app.ActualThemeVariantChanged += OnAppThemeVariantChanged;
         AttachSongsCollectionChanged(Songs);
+        RefreshFilteredSongs();
         AttachPlayerPropertyChanged();
         UpdateCurrentHeroBackground();
         UpdateLoadingIndicators();
@@ -595,6 +623,11 @@ public partial class SongCollectionDetailView : UserControl
             app.ActualThemeVariantChanged -= OnAppThemeVariantChanged;
         DetachSongsCollectionChanged(Songs);
         DetachPlayerPropertyChanged();
+        if (_searchClearButton is not null)
+        {
+            _searchClearButton.RemoveHandler(Button.ClickEvent, OnSearchClearButtonClick);
+            _searchClearButton = null;
+        }
         base.OnDetachedFromVisualTree(e);
     }
 
@@ -606,14 +639,15 @@ public partial class SongCollectionDetailView : UserControl
             return;
         }
 
-        var firstSong = Songs?.AsValueEnumerable().OfType<SongItem>().FirstOrDefault();
+        var visibleSongs = GetVisibleSongs();
+        var firstSong = visibleSongs.Count > 0 ? visibleSongs[0] : null;
         if (firstSong != null && PlaySongCommand.CanExecute(firstSong))
             PlaySongCommand.Execute(firstSong);
     }
 
     private void OpenBatchActions()
     {
-        var loadedSongs = Songs?.AsValueEnumerable().OfType<SongItem>().ToList() ?? [];
+        var loadedSongs = GetVisibleSongs();
         if (SongInteractions != null)
             _ = SongInteractions.ShowBatchActionsAsync(loadedSongs, AllowAddToPlaylistAction);
     }
@@ -623,7 +657,7 @@ public partial class SongCollectionDetailView : UserControl
         if (song is null || PlaybackCommands is null)
             return;
 
-        var context = Songs?.AsValueEnumerable().OfType<SongItem>().ToList();
+        var context = GetVisibleSongs();
         await PlaybackCommands.PlayAsync(song, context);
     }
 
@@ -654,15 +688,11 @@ public partial class SongCollectionDetailView : UserControl
     private void ScrollToPlayingSong()
     {
         var currentSong = ResolveCurrentPlayingSong();
-        var playingSong = Songs?
-            .AsValueEnumerable()
-            .OfType<SongItem>()
-            .FirstOrDefault(song => song==currentSong);
+        var visibleSongs = GetVisibleSongs();
+        var playingSong = visibleSongs.Find(song => song == currentSong);
 
         if (playingSong is null)
-        {
-            playingSong = Songs?.AsValueEnumerable().OfType<SongItem>().FirstOrDefault(song => song.IsPlaying);
-        }
+            playingSong = visibleSongs.Find(song => song.IsPlaying);
 
         if (playingSong is null)
             return;
@@ -720,9 +750,81 @@ public partial class SongCollectionDetailView : UserControl
 
     private void OnSongsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
+        RefreshFilteredSongs();
         UpdateLoadingIndicators();
         SyncPlayingState();
         ScheduleLocateRequestedSong();
+    }
+
+    private void ApplySongFilter()
+    {
+        var keyword = SongSearchText?.Trim();
+        if (string.IsNullOrEmpty(keyword))
+            return;
+
+        _songFilterKeyword = keyword;
+        _songFilterField = SongFilterField;
+        _hasSongFilter = true;
+        RefreshFilteredSongs();
+    }
+
+    private void ResetSongFilter()
+    {
+        SongSearchText = "";
+        SongFilterField = SongFilterFields[0];
+        _songFilterKeyword = null;
+        _songFilterField = SongFilterFields[0];
+        _hasSongFilter = false;
+        RefreshFilteredSongs();
+    }
+
+    private void SongSearchBox_OnTemplateApplied(object? sender, TemplateAppliedEventArgs e)
+    {
+        if (_searchClearButton is not null)
+            _searchClearButton.RemoveHandler(Button.ClickEvent, OnSearchClearButtonClick);
+
+        _searchClearButton = e.NameScope.Find<Control>("PART_ClearButton");
+        if (_searchClearButton is not null)
+            _searchClearButton.AddHandler(Button.ClickEvent, OnSearchClearButtonClick);
+    }
+
+    private void OnSearchClearButtonClick(object? sender, RoutedEventArgs e)
+    {
+        ResetSongFilter();
+    }
+
+    private void RefreshFilteredSongs()
+    {
+        _filteredSongs.Clear();
+        if (Songs is null)
+            return;
+
+        foreach (var song in Songs.AsValueEnumerable().OfType<SongItem>())
+        {
+            if (_songFilterKeyword is null || MatchesSongFilter(song))
+                _filteredSongs.Add(song);
+        }
+    }
+
+    private bool MatchesSongFilter(SongItem song)
+    {
+        var value = _songFilterField switch
+        {
+            "歌手" => song.Singer,
+            "专辑" => song.AlbumName,
+            _ => song.Name
+        };
+
+        return !string.IsNullOrEmpty(value) &&
+               value.Contains(_songFilterKeyword!, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private List<SongItem> GetVisibleSongs()
+    {
+        if (_hasSongFilter)
+            return new List<SongItem>(_filteredSongs);
+
+        return Songs?.AsValueEnumerable().OfType<SongItem>().ToList() ?? [];
     }
 
     private void OnPlayerPropertyChanged(object? sender, PropertyChangedEventArgs e)
