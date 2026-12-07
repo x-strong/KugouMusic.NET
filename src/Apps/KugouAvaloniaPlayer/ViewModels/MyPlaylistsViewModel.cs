@@ -57,8 +57,12 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDisposable
     [ObservableProperty]
     public partial bool IsShowingSongs { get; set; }
 
+    [ObservableProperty]
+    public partial long PlaylistSongsScrollToTopRequest { get; set; }
+
     private CancellationTokenSource? _refreshPlaylistsCts;
     private bool _isDisposed;
+    private bool _selectedPlaylistSongsDirty;
     private readonly List<SongItem> _selectedPlaylistSongsDefaultOrder = new();
 
     [ObservableProperty]
@@ -97,10 +101,55 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDisposable
         _ = LoadAllPlaylists();
 
         _messenger.Register<AuthStateChangedEvent>(this, (_, _) => _ = LoadAllPlaylists());
-        _messenger.Register<PlaylistCollectionChangedEvent>(this,
-            (_, message) => _ = SchedulePlaylistsRefreshAsync(
-                $"PlaylistCollectionChanged:{message.Kind}",
-                1500));
+        _messenger.Register<PlaylistCollectionChangedEvent>(this, OnPlaylistCollectionChanged);
+    }
+
+    private void OnPlaylistCollectionChanged(object recipient, PlaylistCollectionChangedEvent message)
+    {
+        if (message.Kind == PlaylistChangeKind.SongsChanged)
+        {
+            var playlistId = message.PlaylistId;
+            var countDelta = message.CountDelta;
+            Dispatcher.UIThread.Post(() =>
+            {
+                ApplyPlaylistCountChange(playlistId, countDelta);
+                if (IsSelectedPlaylist(playlistId))
+                    _selectedPlaylistSongsDirty = true;
+            });
+        }
+
+        _ = SchedulePlaylistsRefreshAsync($"PlaylistCollectionChanged:{message.Kind}", 1500);
+    }
+
+    private bool IsSelectedPlaylist(string? playlistId)
+    {
+        var selected = SelectedPlaylist;
+        return IsShowingSongs && selected is not null &&
+               TryParseListId(playlistId, out var id) && selected.ListId == id;
+    }
+
+    private void ApplyPlaylistCountChange(string? playlistId, int delta)
+    {
+        if (_isDisposed || delta == 0 || !TryParseListId(playlistId, out var id))
+            return;
+
+        var touched = new HashSet<PlaylistItem>();
+        foreach (var item in Items)
+        {
+            if (item.ListId != id)
+                continue;
+
+            item.Count = Math.Max(0, item.Count + delta);
+            touched.Add(item);
+        }
+
+        if (SelectedPlaylist is { } selected && selected.ListId == id && !touched.Contains(selected))
+            selected.Count = Math.Max(0, selected.Count + delta);
+    }
+
+    private static bool TryParseListId(string? listId, out long id)
+    {
+        return long.TryParse(listId, out id) && id > 0;
     }
 
     // 标识当前选中的歌单是否为网络歌单
@@ -139,6 +188,7 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDisposable
         CancelPlaylistBackgroundLoad();
         IsShowingSongs = false;
         SelectedPlaylist = null;
+        _selectedPlaylistSongsDirty = false;
         _selectedPlaylistSongsDefaultOrder.Clear();
         SelectedPlaylistSongs.Clear();
     }
@@ -259,6 +309,7 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDisposable
 
         SelectedPlaylist = item;
         IsShowingSongs = true;
+        _selectedPlaylistSongsDirty = false;
         _selectedPlaylistSongsDefaultOrder.Clear();
         SelectedPlaylistSongs.Clear();
 
@@ -770,11 +821,37 @@ public partial class MyPlaylistsViewModel : PageViewModelBase, IDisposable
             await Task.Delay(delayMs, cts.Token);
             if (cts.IsCancellationRequested || _isDisposed) return;
             await LoadAllPlaylists();
+
+            Func<Task> reload = () =>
+            {
+                if (!_selectedPlaylistSongsDirty)
+                    return Task.CompletedTask;
+
+                _selectedPlaylistSongsDirty = false;
+                return ReloadSelectedPlaylistSongsAsync();
+            };
+            await Dispatcher.UIThread.InvokeAsync(reload);
         }
         catch (OperationCanceledException)
         {
             _logger.LogInformation("取消歌单刷新: reason={Reason}", reason);
         }
+    }
+
+    private async Task ReloadSelectedPlaylistSongsAsync()
+    {
+        var selected = SelectedPlaylist;
+        if (_isDisposed || !IsShowingSongs || selected is null || selected.Type != PlaylistType.Online)
+            return;
+
+        var loadVersion = Interlocked.Increment(ref _playlistLoadVersion);
+        CancelPlaylistBackgroundLoad();
+
+        var loaded = await LoadOnlinePlaylistPageAsync(selected, 1, replaceExisting: true, loadVersion);
+        if (loaded)
+            StartPlaylistBackgroundLoad(selected, loadVersion);
+
+        PlaylistSongsScrollToTopRequest++;
     }
 
     [RelayCommand]

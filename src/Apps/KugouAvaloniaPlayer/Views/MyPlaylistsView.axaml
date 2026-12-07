@@ -17,6 +17,7 @@
             Cover="{Binding SelectedPlaylist.Cover}"
             Title="{Binding SelectedPlaylist.Name}"
             Songs="{Binding SelectedPlaylistSongs}"
+            ScrollToTopRequest="{Binding PlaylistSongsScrollToTopRequest}"
             LoadMoreCommand="{Binding LoadMoreCommand}"
             BackCommand="{Binding $parent[localControls:KugouWindow].((vm:MainWindowViewModel)DataContext).NavigateBackCommand}"
             IsLoadingMore="{Binding IsLoadingMore}"

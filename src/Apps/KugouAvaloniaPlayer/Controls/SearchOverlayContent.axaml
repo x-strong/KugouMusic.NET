@@ -70,7 +70,8 @@
         </StackPanel>
 
         <!-- Songs -->
-        <vela:VelaListBox Classes="SongList"
+        <vela:VelaListBox x:Name="SongResultsList"
+                          Classes="SongList"
                           Variant="Plain"
                           ShowSelectionIndicator="False"
                           ShowDividers="False"
@@ -104,7 +105,8 @@
         </vela:VelaListBox>
 
         <!-- Playlists -->
-        <ScrollViewer Padding="12,8,12,14"
+        <ScrollViewer x:Name="PlaylistResultsScrollViewer"
+                      Padding="12,8,12,14"
                       HorizontalScrollBarVisibility="Disabled"
                       VerticalScrollBarVisibility="Auto">
             <ScrollViewer.IsVisible>
@@ -135,7 +137,8 @@
         </ScrollViewer>
 
         <!-- Albums -->
-        <ScrollViewer Padding="12,8,12,14"
+        <ScrollViewer x:Name="AlbumResultsScrollViewer"
+                      Padding="12,8,12,14"
                       HorizontalScrollBarVisibility="Disabled"
                       VerticalScrollBarVisibility="Auto">
             <ScrollViewer.IsVisible>
@@ -166,7 +169,8 @@
         </ScrollViewer>
 
         <!-- Singers -->
-        <ScrollViewer Padding="12,8,12,14"
+        <ScrollViewer x:Name="SingerResultsScrollViewer"
+                      Padding="12,8,12,14"
                       HorizontalScrollBarVisibility="Disabled"
                       VerticalScrollBarVisibility="Auto">
             <ScrollViewer.IsVisible>

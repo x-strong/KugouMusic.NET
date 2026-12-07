@@ -24,6 +24,7 @@ public partial class SongCollectionDetailView : UserControl
     private INotifyCollectionChanged? _songsCollectionNotifier;
     private PlayerViewModel? _subscribedPlayer;
     private long _lastLocatedRequestSequence;
+    private long _lastScrollToTopRequest;
 
     public static readonly StyledProperty<string?> CoverProperty =
         AvaloniaProperty.Register<SongCollectionDetailView, string?>(nameof(Cover));
@@ -69,6 +70,9 @@ public partial class SongCollectionDetailView : UserControl
 
     public static readonly StyledProperty<SongLocateRequest?> SongLocateRequestProperty =
         AvaloniaProperty.Register<SongCollectionDetailView, SongLocateRequest?>(nameof(SongLocateRequest));
+
+    public static readonly StyledProperty<long> ScrollToTopRequestProperty =
+        AvaloniaProperty.Register<SongCollectionDetailView, long>(nameof(ScrollToTopRequest));
 
     public static readonly StyledProperty<ICommand?> LoadMoreCommandProperty =
         AvaloniaProperty.Register<SongCollectionDetailView, ICommand?>(nameof(LoadMoreCommand));
@@ -284,6 +288,12 @@ public partial class SongCollectionDetailView : UserControl
     {
         get => GetValue(SongLocateRequestProperty);
         set => SetValue(SongLocateRequestProperty, value);
+    }
+
+    public long ScrollToTopRequest
+    {
+        get => GetValue(ScrollToTopRequestProperty);
+        set => SetValue(ScrollToTopRequestProperty, value);
     }
 
     public ICommand? LoadMoreCommand
@@ -557,6 +567,13 @@ public partial class SongCollectionDetailView : UserControl
 
         if (change.Property == SongLocateRequestProperty)
             ScheduleLocateRequestedSong();
+
+        if (change.Property == ScrollToTopRequestProperty &&
+            change.NewValue is long request && request != _lastScrollToTopRequest)
+        {
+            _lastScrollToTopRequest = request;
+            ScheduleScrollToTop();
+        }
     }
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
@@ -733,6 +750,18 @@ public partial class SongCollectionDetailView : UserControl
             Update();
         else
             Dispatcher.UIThread.Post(Update);
+    }
+
+    private void ScheduleScrollToTop()
+    {
+        Dispatcher.UIThread.Post(() =>
+        {
+            var scrollViewer = SongList.GetVisualDescendants().AsValueEnumerable().OfType<ScrollViewer>().FirstOrDefault();
+            if (scrollViewer is null || scrollViewer.Offset.Y <= 0)
+                return;
+
+            scrollViewer.Offset = new Vector(scrollViewer.Offset.X, 0);
+        }, DispatcherPriority.Loaded);
     }
 
     private void ScheduleLocateRequestedSong()

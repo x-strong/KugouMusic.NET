@@ -24,6 +24,8 @@ public partial class SearchViewModel(
 
     private int _searchVersion;
 
+    public event EventHandler? ResultsResetRequested;
+
     [ObservableProperty]
     public partial bool IsOpen { get; set; }
 
@@ -134,6 +136,7 @@ public partial class SearchViewModel(
             LastSearchedKeyword = string.Empty;
             ClearResults();
             NotifyResultStateChanged();
+            NotifyResultsReset();
         }
     }
 
@@ -197,6 +200,7 @@ public partial class SearchViewModel(
 
         ClearResults();
         NotifyResultStateChanged();
+        NotifyResultsReset();
 
         try
         {
@@ -226,6 +230,7 @@ public partial class SearchViewModel(
             {
                 IsSearching = false;
                 NotifyResultStateChanged();
+                NotifyResultsReset();
             }
         }
     }
@@ -243,6 +248,11 @@ public partial class SearchViewModel(
         OnPropertyChanged(nameof(CurrentResultCount));
         OnPropertyChanged(nameof(IsCurrentResultEmpty));
         OnPropertyChanged(nameof(ResultSummary));
+    }
+
+    private void NotifyResultsReset()
+    {
+        ResultsResetRequested?.Invoke(this, EventArgs.Empty);
     }
 
     private async Task SearchSongsAsync(string keyword, int version)
@@ -339,6 +349,7 @@ public partial class SearchViewModel(
         CurrentSearchType = target;
         ClearResults();
         NotifyResultStateChanged();
+        NotifyResultsReset();
 
         if (!string.IsNullOrWhiteSpace(SearchKeyword))
             _ = Search();

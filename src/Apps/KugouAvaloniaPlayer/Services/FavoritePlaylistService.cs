@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Notifications;
+using CommunityToolkit.Mvvm.Messaging;
 using KuGou.Net.Abstractions.Models;
 using KuGou.Net.Clients;
 using KuGou.Net.Protocol.Session;
@@ -26,6 +27,7 @@ public partial class FavoritePlaylistService(
     UserCreatedPlaylistCacheService userCreatedPlaylistCacheService,
     IKugouToastManager toastManager,
     IKugouDialogManager dialogManager,
+    IMessenger messenger,
     IUiDispatcherService uiDispatcher,
     ILogger<FavoritePlaylistService> logger)
 {
@@ -253,6 +255,10 @@ public partial class FavoritePlaylistService(
                             PersistCurrentLikeCacheSnapshot();
                         }
 
+                        messenger.Send(new PlaylistCollectionChangedEvent(
+                            PlaylistChangeKind.SongsChanged,
+                            likeListId,
+                            -1));
                         return false;
                     }
                 }
@@ -277,6 +283,11 @@ public partial class FavoritePlaylistService(
                         _likeCacheMutationVersion++;
                         PersistCurrentLikeCacheSnapshot();
                     }
+
+                    messenger.Send(new PlaylistCollectionChangedEvent(
+                        PlaylistChangeKind.SongsChanged,
+                        likeListId,
+                        1));
 
                     _ = Task.Run(async () =>
                     {
@@ -553,6 +564,10 @@ public partial class FavoritePlaylistService(
                 if (result?.Status == 1)
                 {
                     successPlaylists.Add(playlist.Name);
+                    messenger.Send(new PlaylistCollectionChangedEvent(
+                        PlaylistChangeKind.SongsChanged,
+                        playlist.ListId,
+                        songPayload.Count));
                     if (playlist.ListId == likeListId)
                     {
                         UpdateLikeCacheAfterBatchAdd(songs);
@@ -711,6 +726,8 @@ public partial class FavoritePlaylistService(
 
             if (result?.Status == 1)
             {
+                messenger.Send(new PlaylistCollectionChangedEvent(PlaylistChangeKind.SongsChanged, playlistId, 1));
+
                 if (playlistId == GetLikeListIdForAction())
                 {
                     UpdateLikeCacheAfterBatchAdd([song]);
