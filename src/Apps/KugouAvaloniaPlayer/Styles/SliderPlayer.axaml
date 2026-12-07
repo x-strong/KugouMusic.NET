@@ -185,6 +185,29 @@
                                    HorizontalAlignment="Center" />
                     </Border>
 
+                    <!-- 鼠标悬停时显示指针位置的时间预览（不改变播放进度） -->
+                    <Border x:Name="PART_HoverBubble"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            Margin="0,-30,0,0"
+                            MinHeight="24"
+                            Padding="9,0"
+                            CornerRadius="0"
+                            Background="{DynamicResource VelaForegroundBrush}"
+                            BoxShadow="{DynamicResource VelaShadowRaised}"
+                            IsHitTestVisible="False"
+                            IsVisible="False"
+                            ZIndex="21">
+                        <TextBlock x:Name="PART_HoverBubbleText"
+                                   Text="00:00"
+                                   Foreground="{DynamicResource VelaBackgroundBrush}"
+                                   FontSize="11.5"
+                                   FontWeight="SemiBold"
+                                   FontFeatures="+tnum"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Center" />
+                    </Border>
+
                     <Grid Margin="12,0" Height="5" VerticalAlignment="Center" ClipToBounds="False">
                         <Border x:Name="PART_Track"
                                 CornerRadius="0"
@@ -307,9 +330,23 @@
     <Style Selector="vela|VelaElasticSlider.MediaDark /template/ TextBlock#PART_BubbleText[IsVisible=True]">
         <Setter Property="Foreground" Value="{StaticResource PlayerSliderDarkBubbleFgBrush}" />
     </Style>
+    <Style Selector="vela|VelaElasticSlider.MediaDark /template/ Border#PART_HoverBubble[IsVisible=True]">
+        <Setter Property="Background" Value="{StaticResource PlayerSliderDarkBubbleBgBrush}" />
+    </Style>
+    <Style Selector="vela|VelaElasticSlider.MediaDark /template/ TextBlock#PART_HoverBubbleText[IsVisible=True]">
+        <Setter Property="Foreground" Value="{StaticResource PlayerSliderDarkBubbleFgBrush}" />
+    </Style>
 
     <!-- Compact modifier (Tray panel & tight popovers: suppress floating bubble to avoid window edge clipping) -->
     <Style Selector="vela|VelaElasticSlider.Compact /template/ Border#PART_Bubble[IsVisible=True]">
+        <Setter Property="MaxWidth" Value="0" />
+        <Setter Property="MaxHeight" Value="0" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="ClipToBounds" Value="True" />
+        <Setter Property="BoxShadow" Value="0 0 0 0 Transparent" />
+    </Style>
+    <Style Selector="vela|VelaElasticSlider.Compact /template/ Border#PART_HoverBubble[IsVisible=True]">
         <Setter Property="MaxWidth" Value="0" />
         <Setter Property="MaxHeight" Value="0" />
         <Setter Property="MinHeight" Value="0" />

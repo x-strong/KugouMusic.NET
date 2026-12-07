@@ -59,7 +59,7 @@ public partial class PlaybackQueueControl : UserControl
         QueueListBox.AddHandler(PointerPressedEvent, QueueListBox_OnPointerPressed, RoutingStrategies.Tunnel);
         QueueListBox.AddHandler(PointerMovedEvent, QueueListBox_OnPointerMoved, RoutingStrategies.Tunnel);
         QueueListBox.AddHandler(PointerReleasedEvent, QueueListBox_OnPointerReleased, RoutingStrategies.Tunnel);
-        QueueListBox.AddHandler(PointerCaptureLostEvent, QueueListBox_OnPointerCaptureLost, RoutingStrategies.Bubble);
+        QueueListBox.AddHandler(PointerCaptureLostEvent, QueueListBox_OnPointerCaptureLost, RoutingStrategies.Direct);
     }
 
     public ICommand AddToNextCommand { get; }

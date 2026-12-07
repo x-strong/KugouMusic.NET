@@ -31,7 +31,7 @@ public partial class FloatingPlayerBar : UserControl
         // 在隧道路由中监听，避免 Thumb 处理事件后漏掉松开；每个事件只处理一次。
         ProgressSlider.AddHandler(InputElement.PointerPressedEvent, OnSliderPointerPressed, RoutingStrategies.Tunnel, handledEventsToo: true);
         ProgressSlider.AddHandler(InputElement.PointerReleasedEvent, OnSliderPointerReleased, RoutingStrategies.Tunnel, handledEventsToo: true);
-        ProgressSlider.AddHandler(InputElement.PointerCaptureLostEvent, OnSliderPointerCaptureLost, RoutingStrategies.Bubble, handledEventsToo: true);
+        ProgressSlider.AddHandler(InputElement.PointerCaptureLostEvent, OnSliderPointerCaptureLost, RoutingStrategies.Direct, handledEventsToo: true);
     }
 
     public bool IsExpanded
