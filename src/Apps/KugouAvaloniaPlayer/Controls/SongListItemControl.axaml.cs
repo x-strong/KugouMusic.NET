@@ -1,10 +1,13 @@
+using System;
 using System.Windows.Input;
 using System.IO;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
+using KuGou.Net.Abstractions.Models;
 using KugouAvaloniaPlayer.ViewModels;
 using Vela.Avalonia.Controls;
 
@@ -41,9 +44,12 @@ public partial class SongListItemControl : UserControl
         AvaloniaProperty.Register<SongListItemControl, ICommand?>(nameof(RemoveFromHistoryCommand));
 
     private const double AlbumColumnMinWidth = 560;
+    private static readonly TimeSpan SingerTapDelay = TimeSpan.FromMilliseconds(220);
 
     private VelaContextMenu? _contextMenu;
     private VelaContextMenu? _moreMenu;
+    private DispatcherTimer? _singerTapTimer;
+    private Action? _pendingSingerNavigation;
     private bool _albumVisible = true;
 
     public SongListItemControl()
@@ -62,6 +68,76 @@ public partial class SongListItemControl : UserControl
         RowGrid.ColumnDefinitions[2].Width = showAlbum ? new GridLength(160) : new GridLength(0);
         AlbumText.IsVisible = showAlbum;
     }
+
+    private void SingerText_OnTapped(object? sender, TappedEventArgs e)
+    {
+        if (DataContext is not SongItem song ||
+            sender is not Control anchor ||
+            ViewSingerCommand is not { } command)
+            return;
+
+        Action? navigation = null;
+
+        if (song.Singers.Count == 1)
+        {
+            var only = song.Singers[0];
+            if (command.CanExecute(only))
+                navigation = () => command.Execute(only);
+        }
+        else if (song.Singers.Count > 1)
+        {
+            navigation = () =>
+            {
+                var menu = EnsureContextMenu();
+                foreach (var singer in song.Singers)
+                    menu.Items.Add(CreateSingerChoiceMenuItem(singer, command));
+                menu.ShowAt(anchor, showAtPointer: false);
+            };
+        }
+        else if (!string.IsNullOrWhiteSpace(song.Singer))
+        {
+            var localSinger = new SingerLite { Id = -1, Name = song.Singer };
+            if (command.CanExecute(localSinger))
+                navigation = () => command.Execute(localSinger);
+        }
+
+        if (navigation is null)
+            return;
+
+        _pendingSingerNavigation = navigation;
+        _singerTapTimer ??= new DispatcherTimer { Interval = SingerTapDelay };
+        _singerTapTimer.Tick -= SingerTapTimer_OnTick;
+        _singerTapTimer.Tick += SingerTapTimer_OnTick;
+        _singerTapTimer.Stop();
+        _singerTapTimer.Start();
+    }
+
+    private void SingerText_OnDoubleTapped(object? sender, TappedEventArgs e)
+    {
+        CancelPendingSingerNavigation();
+    }
+
+    private void SingerTapTimer_OnTick(object? sender, EventArgs e)
+    {
+        _singerTapTimer?.Stop();
+        var navigation = _pendingSingerNavigation;
+        _pendingSingerNavigation = null;
+        navigation?.Invoke();
+    }
+
+    private void CancelPendingSingerNavigation()
+    {
+        _singerTapTimer?.Stop();
+        _pendingSingerNavigation = null;
+    }
+
+    private static VelaMenuItem CreateSingerChoiceMenuItem(SingerLite singer, ICommand? command) => new()
+    {
+        Header = string.IsNullOrWhiteSpace(singer.Name) ? "未知歌手" : singer.Name,
+        Icon = KugouIcons.Singer,
+        Command = command,
+        CommandParameter = singer
+    };
 
     public ICommand? PlayCommand
     {
@@ -129,6 +205,7 @@ public partial class SongListItemControl : UserControl
 
     private void ItemShell_OnContextRequested(object? sender, ContextRequestedEventArgs e)
     {
+        CancelPendingSingerNavigation();
         var menu = EnsureContextMenu();
         PopulateMenu(menu, includePlaylistSpecificItems: true);
         menu.ShowAt(ItemShell, showAtPointer: e.TryGetPosition(ItemShell, out _));
@@ -137,6 +214,7 @@ public partial class SongListItemControl : UserControl
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
+        CancelPendingSingerNavigation();
         _moreMenu?.Close();
         _moreMenu?.Items.Clear();
         _moreMenu = null;
@@ -298,13 +376,7 @@ public partial class SongListItemControl : UserControl
 
         foreach (var singer in song.Singers)
         {
-            singerMenuItem.Items.Add(new VelaMenuItem
-            {
-                Header = string.IsNullOrWhiteSpace(singer.Name) ? "未知歌手" : singer.Name,
-                Icon = KugouIcons.Singer,
-                Command = ViewSingerCommand,
-                CommandParameter = singer
-            });
+            singerMenuItem.Items.Add(CreateSingerChoiceMenuItem(singer, ViewSingerCommand));
         }
 
         return singerMenuItem;

@@ -21,6 +21,12 @@
                          TextBlock.SongAlbum">
             <Setter Property="Foreground" Value="{DynamicResource VelaTextSecondaryBrush}" />
         </Style>
+        <Style Selector="TextBlock.SongArtist">
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="TextBlock.SongArtist:pointerover">
+            <Setter Property="Foreground" Value="{DynamicResource VelaAccentBrush}" />
+        </Style>
         <Style Selector="TextBlock.SongDuration">
             <Setter Property="Foreground" Value="{DynamicResource VelaTextMutedBrush}" />
         </Style>
@@ -67,6 +73,8 @@
                 <TextBlock Text="{Binding Singer}"
                            FontSize="{StaticResource VelaTextXs}"
                            Classes="SongArtist"
+                           Tapped="SingerText_OnTapped"
+                           DoubleTapped="SingerText_OnDoubleTapped"
                            TextTrimming="CharacterEllipsis" />
             </StackPanel>
 
