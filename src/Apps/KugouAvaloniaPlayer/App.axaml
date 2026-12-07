@@ -5,6 +5,7 @@
              xmlns:vela="using:Vela.Avalonia"
              xmlns:velaControls="using:Vela.Avalonia.Controls"
              xmlns:converters="clr-namespace:KugouAvaloniaPlayer.Converters"
+             xmlns:behaviors="using:KugouAvaloniaPlayer.Behaviors"
              RequestedThemeVariant="Default">
 
     <Application.DataTemplates>
@@ -15,6 +16,9 @@
         <FluentTheme />
         <vela:VelaTheme Accent="Blue" />
         <StyleInclude Source="avares://KugouAvaloniaPlayer/Styles/VelaCompatResources.axaml" />
+        <Style Selector=":is(TextBox)">
+            <Setter Property="behaviors:ImePlaceholderBehavior.IsEnabled" Value="True" />
+        </Style>
         <Style Selector=":is(TemplatedControl)">
             <Setter Property="FontFamily" Value="{DynamicResource AppDefaultFontFamily}" />
         </Style>

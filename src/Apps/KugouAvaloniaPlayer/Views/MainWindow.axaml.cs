@@ -31,7 +31,6 @@ public partial class MainWindow : KugouWindow
     private double _appliedUiScale = 1;
     private readonly Dictionary<PageViewModelBase, VelaNavItem> _pageNavItems = new();
     private bool _syncingNavSelection;
-    private string? _searchPlaceholderText;
 
 #if KUGOU_WINDOWS
     private WindowsTaskbarThumbnailToolbar? _taskbarToolbar;
@@ -43,9 +42,6 @@ public partial class MainWindow : KugouWindow
     public MainWindow()
     {
         InitializeComponent();
-        _searchPlaceholderText = SearchPalette.PlaceholderText;
-        AddHandler(InputElement.KeyDownEvent, OnSearchPreviewKeyDown, RoutingStrategies.Tunnel);
-        AddHandler(InputElement.TextInputEvent, OnSearchPreviewTextInput, RoutingStrategies.Tunnel);
         SquareCorners.Attach(this);
         SquareCorners.AttachVelaToastHost(ToastHost);
         _baseMinWidth = MinWidth;
@@ -434,27 +430,9 @@ public partial class MainWindow : KugouWindow
 
     private void OnSearchViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(SearchViewModel.IsOpen) ||
-            (e.PropertyName == nameof(SearchViewModel.SearchKeyword) &&
-             sender is SearchViewModel { IsOpen: true } keywordState &&
-             string.IsNullOrEmpty(keywordState.SearchKeyword)))
-        {
-            SearchPalette.PlaceholderText = _searchPlaceholderText ?? string.Empty;
-        }
-
         if (e.PropertyName == nameof(SearchViewModel.CurrentSearchType) && SearchPalette.IsPaletteOpen)
             SearchPalette.FocusSearchBox();
     }
-
-    private void HideSearchPlaceholder()
-    {
-        if (SearchPalette.IsPaletteOpen && !string.IsNullOrEmpty(SearchPalette.PlaceholderText))
-            SearchPalette.PlaceholderText = string.Empty;
-    }
-
-    private void OnSearchPreviewKeyDown(object? sender, KeyEventArgs e) => HideSearchPlaceholder();
-
-    private void OnSearchPreviewTextInput(object? sender, TextInputEventArgs e) => HideSearchPlaceholder();
 
     private void SyncSelectedNavItem(PageViewModelBase? selectedPage)
     {
