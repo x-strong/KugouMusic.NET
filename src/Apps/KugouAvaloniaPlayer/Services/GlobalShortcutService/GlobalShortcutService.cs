@@ -412,6 +412,12 @@ public sealed partial class GlobalShortcutService(
                 case GlobalShortcutAction.NextTrack:
                     _ = _playbackCommands.PlayNextAsync();
                     break;
+                case GlobalShortcutAction.Rewind:
+                    playerViewModel.SeekBy(-PlayerViewModel.ArrowSeekSeconds);
+                    break;
+                case GlobalShortcutAction.FastForward:
+                    playerViewModel.SeekBy(PlayerViewModel.ArrowSeekSeconds);
+                    break;
                 case GlobalShortcutAction.ShowMainWindow:
                     mainWindowService.ShowMainWindow();
                     break;

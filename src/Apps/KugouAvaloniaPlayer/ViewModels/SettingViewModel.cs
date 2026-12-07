@@ -326,6 +326,8 @@ public partial class SettingViewModel : PageViewModelBase
             new GlobalShortcutItemViewModel(GlobalShortcutAction.PlayPause, "播放/暂停"),
             new GlobalShortcutItemViewModel(GlobalShortcutAction.PreviousTrack, "上一首"),
             new GlobalShortcutItemViewModel(GlobalShortcutAction.NextTrack, "下一首"),
+            new GlobalShortcutItemViewModel(GlobalShortcutAction.Rewind, "快退"),
+            new GlobalShortcutItemViewModel(GlobalShortcutAction.FastForward, "快进"),
             new GlobalShortcutItemViewModel(GlobalShortcutAction.ShowMainWindow, "显示窗口"),
             new GlobalShortcutItemViewModel(GlobalShortcutAction.ToggleDesktopLyric, "显示桌面歌词"),
             new GlobalShortcutItemViewModel(GlobalShortcutAction.VolumeUp, "音量加"),

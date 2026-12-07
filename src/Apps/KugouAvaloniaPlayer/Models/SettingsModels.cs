@@ -57,7 +57,9 @@ public enum GlobalShortcutAction
     ShowMainWindow,
     ToggleDesktopLyric,
     VolumeUp,
-    VolumeDown
+    VolumeDown,
+    Rewind,
+    FastForward
 }
 
 public enum LyricAlignmentOption
@@ -132,6 +134,8 @@ public class GlobalShortcutSettings
     public string? ToggleDesktopLyric { get; set; } = "Ctrl+Alt+L";
     public string? VolumeUp { get; set; } = "Ctrl+Alt+Shift+Up";
     public string? VolumeDown { get; set; } = "Ctrl+Alt+Shift+Down";
+    public string? Rewind { get; set; } = "Ctrl+Shift+Alt+Left";
+    public string? FastForward { get; set; } = "Ctrl+Shift+Alt+Right";
 
     public GlobalShortcutSettings Clone()
     {
@@ -144,7 +148,9 @@ public class GlobalShortcutSettings
             ShowMainWindow = ShowMainWindow,
             ToggleDesktopLyric = ToggleDesktopLyric,
             VolumeUp = VolumeUp,
-            VolumeDown = VolumeDown
+            VolumeDown = VolumeDown,
+            Rewind = Rewind,
+            FastForward = FastForward
         };
     }
 
@@ -159,6 +165,8 @@ public class GlobalShortcutSettings
             GlobalShortcutAction.ToggleDesktopLyric => ToggleDesktopLyric,
             GlobalShortcutAction.VolumeUp => VolumeUp,
             GlobalShortcutAction.VolumeDown => VolumeDown,
+            GlobalShortcutAction.Rewind => Rewind,
+            GlobalShortcutAction.FastForward => FastForward,
             _ => null
         };
     }
@@ -187,6 +195,12 @@ public class GlobalShortcutSettings
                 break;
             case GlobalShortcutAction.VolumeDown:
                 VolumeDown = shortcut;
+                break;
+            case GlobalShortcutAction.Rewind:
+                Rewind = shortcut;
+                break;
+            case GlobalShortcutAction.FastForward:
+                FastForward = shortcut;
                 break;
         }
     }
