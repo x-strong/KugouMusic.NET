@@ -51,6 +51,9 @@
                Margin="20,0,20,16"
                ClipToBounds="False"
                Classes.hidden="{Binding NowPlaying.IsOpen}"
+               Background="Transparent"
+               Focusable="True"
+               PointerPressed="MiniPlayer_OnPointerPressed"
                Height="74">
 
             <!-- 背景材质层：按设置互斥显示，未激活材质关闭 GPU 模糊以零开销运行 -->

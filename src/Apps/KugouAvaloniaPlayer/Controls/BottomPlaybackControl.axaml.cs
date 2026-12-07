@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -27,6 +28,7 @@ public partial class BottomPlaybackControl : UserControl
     public BottomPlaybackControl()
     {
         InitializeComponent();
+        AddHandler(InputElement.KeyDownEvent, OnPreviewKeyDown, RoutingStrategies.Tunnel);
         DataContextChanged += OnDataContextChanged;
         SyncMiniPlayerMaterial(VelaSurfaceMaterial.LiquidGlass);
     }
@@ -185,6 +187,37 @@ public partial class BottomPlaybackControl : UserControl
         var cts = _miniPlayerHideCts;
         _miniPlayerHideCts = null;
         cts?.Cancel();
+    }
+
+    private void MiniPlayer_OnPointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (e.Source is not Control source)
+            return;
+
+        for (Control? current = source; current is not null && !ReferenceEquals(current, MiniPlayer);
+             current = current.GetVisualParent<Control>())
+        {
+            if (current.Focusable)
+                return;
+        }
+
+        MiniPlayer.Focus();
+    }
+
+    private void OnPreviewKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Handled || e.KeyModifiers != KeyModifiers.None ||
+            DataContext is not MainWindowViewModel vm ||
+            e.Key is not (Key.Left or Key.Right))
+            return;
+
+        if (TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is TextBox or ComboBox)
+            return;
+
+        vm.Player.SeekBy(e.Key == Key.Left
+            ? -PlayerViewModel.ArrowSeekSeconds
+            : PlayerViewModel.ArrowSeekSeconds);
+        e.Handled = true;
     }
 
     private void QueueButton_OnClick(object? sender, RoutedEventArgs e)
