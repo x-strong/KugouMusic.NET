@@ -111,9 +111,26 @@
             <Setter Property="Background" Value="{DynamicResource VelaDangerSubtleBrush}" />
             <Setter Property="Foreground" Value="{DynamicResource VelaDangerBrush}" />
         </Style>
+
+        <Style Selector="vela|VelaSelect.QueueFilterControl,
+                         vela|VelaInput.QueueFilterControl,
+                         vela|VelaButton.QueueFilterControl">
+            <Setter Property="Height" Value="28" />
+            <Setter Property="MinHeight" Value="28" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+        <Style Selector="vela|VelaInput.QueueFilterControl /template/ TextBox#PART_Input">
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+        <Style Selector="vela|VelaSelect.QueueFilterControl /template/ TextBlock#PART_DisplayText">
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+        <Style Selector="vela|VelaButton.QueueFilterControl /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="FontSize" Value="12" />
+        </Style>
     </UserControl.Styles>
 
-    <Grid RowDefinitions="Auto, *">
+    <Grid RowDefinitions="Auto, Auto, *">
         <!-- 紧凑统计与清空栏 -->
         <Grid Grid.Row="0"
               ColumnDefinitions="*, Auto"
@@ -149,16 +166,43 @@
             </Button>
         </Grid>
 
+        <!-- 搜索过滤：按曲名 / 歌手 / 专辑过滤，回车生效，重置恢复完整列表 -->
+        <Grid Grid.Row="1"
+              ColumnDefinitions="Auto, *, Auto"
+              ColumnSpacing="8"
+              Margin="16,0,14,8">
+            <vela:VelaSelect Classes="QueueFilterControl"
+                             MinWidth="76"
+                             VerticalAlignment="Center"
+                             ItemsSource="{Binding Player.QueueFilterFields}"
+                             SelectedItem="{Binding Player.QueueFilterField, Mode=TwoWay}" />
+
+            <vela:VelaInput Grid.Column="1"
+                            Classes="QueueFilterControl"
+                            PlaceholderText="搜索播放列表"
+                            Text="{Binding Player.QueueSearchText, Mode=TwoWay}"
+                            behaviors:InteractionBehaviors.EnterKeyCommand="{Binding Player.ApplyQueueFilterCommand}" />
+
+            <vela:VelaButton Grid.Column="2"
+                             Classes="QueueFilterControl"
+                             Variant="Ghost"
+                             VerticalAlignment="Center"
+                             Command="{Binding Player.ResetQueueFilterCommand}"
+                             Content="重置" />
+        </Grid>
+
         <!-- 虚拟化队列列表 + 拖拽重排浮层 -->
-        <Panel Grid.Row="1"
+        <Panel Grid.Row="2"
                x:Name="QueueListHost"
                ClipToBounds="True">
             <vela:VelaListBox x:Name="QueueListBox"
                               Classes="QueueList"
                               Variant="Plain"
                               ShowSelectionIndicator="True"
-                              EmptyContent="播放队列为空"
-                              ItemsSource="{Binding Player.DisplayPlaybackQueue}"
+                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                              ScrollViewer.VerticalScrollBarVisibility="Auto"
+                              EmptyContent="{Binding Player.PlaybackQueueEmptyText}"
+                              ItemsSource="{Binding Player.FilteredPlaybackQueue}"
                               Padding="10,2,10,16">
                 <vela:VelaListBox.ItemTemplate>
                     <DataTemplate DataType="vm:SongItem">

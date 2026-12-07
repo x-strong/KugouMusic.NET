@@ -4,8 +4,10 @@ using System.Collections.Specialized;
 using ZLinq;
 using System.Threading;
 using System.Threading.Tasks;
+using Avalonia.Collections;
 using Avalonia.Controls.Notifications;
 using Avalonia.Threading;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using KugouAvaloniaPlayer.Models;
 using KugouAvaloniaPlayer.Services;
@@ -15,7 +17,25 @@ namespace KugouAvaloniaPlayer.ViewModels;
 
 public partial class PlayerViewModel
 {
-    public bool CanReorderDisplayPlaybackQueue => !IsPersonalFmSessionActive && DisplayPlaybackQueue.Count > 1;
+    public IReadOnlyList<string> QueueFilterFields { get; } = ["曲名", "歌手", "专辑"];
+
+    [ObservableProperty]
+    public partial string QueueFilterField { get; set; } = "曲名";
+
+    [ObservableProperty]
+    public partial string QueueSearchText { get; set; } = "";
+
+    private string? _queueFilterKeyword;
+    private string _queueFilterField = "曲名";
+    private bool _hasQueueFilter;
+
+    public AvaloniaList<SongItem> FilteredPlaybackQueue { get; } = new();
+
+    public string PlaybackQueueEmptyText =>
+        _hasQueueFilter && DisplayPlaybackQueue.Count > 0 ? "没有匹配的歌曲" : "播放队列为空";
+
+    public bool CanReorderDisplayPlaybackQueue =>
+        !IsPersonalFmSessionActive && !_hasQueueFilter && DisplayPlaybackQueue.Count > 1;
 
     private void OnPlaybackQueueCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
@@ -23,6 +43,7 @@ public partial class PlayerViewModel
             return;
 
         if (e.Action == NotifyCollectionChangedAction.Move &&
+            !_hasQueueFilter &&
             e.OldStartingIndex >= 0 &&
             e.NewStartingIndex >= 0 &&
             e.OldItems?.Count == 1)
@@ -41,6 +62,7 @@ public partial class PlayerViewModel
         void Update()
         {
             if (IsPersonalFmSessionActive ||
+                _hasQueueFilter ||
                 DisplayPlaybackQueue.Count != _queueManager.PlaybackQueue.Count ||
                 oldIndex < 0 || oldIndex >= DisplayPlaybackQueue.Count ||
                 newIndex < 0 || newIndex >= DisplayPlaybackQueue.Count)
@@ -69,6 +91,7 @@ public partial class PlayerViewModel
             else
                 DisplayPlaybackQueue.AddRange(_queueManager.PlaybackQueue);
 
+            RefreshFilteredPlaybackQueue();
             OnPropertyChanged(nameof(DisplayPlaybackQueueCount));
             OnPropertyChanged(nameof(HasDisplayPlaybackQueue));
             OnPropertyChanged(nameof(CanReorderDisplayPlaybackQueue));
@@ -80,9 +103,67 @@ public partial class PlayerViewModel
             Dispatcher.UIThread.Post(Update);
     }
 
+    private void RefreshFilteredPlaybackQueue()
+    {
+        FilteredPlaybackQueue.Clear();
+        foreach (var song in DisplayPlaybackQueue)
+        {
+            if (_queueFilterKeyword is null || MatchesQueueFilter(song))
+                FilteredPlaybackQueue.Add(song);
+        }
+
+        OnPropertyChanged(nameof(PlaybackQueueEmptyText));
+    }
+
+    private bool MatchesQueueFilter(SongItem song)
+    {
+        var value = _queueFilterField switch
+        {
+            "歌手" => song.Singer,
+            "专辑" => song.AlbumName,
+            _ => song.Name
+        };
+
+        return !string.IsNullOrEmpty(value) &&
+               value.Contains(_queueFilterKeyword!, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [RelayCommand]
+    private void ApplyQueueFilter()
+    {
+        var keyword = QueueSearchText?.Trim();
+        if (string.IsNullOrEmpty(keyword))
+            return;
+
+        _queueFilterKeyword = keyword;
+        _queueFilterField = QueueFilterField ?? QueueFilterFields[0];
+        SetQueueFilterActive(true);
+        RefreshFilteredPlaybackQueue();
+    }
+
+    [RelayCommand]
+    private void ResetQueueFilter()
+    {
+        QueueSearchText = "";
+        QueueFilterField = QueueFilterFields[0];
+        _queueFilterKeyword = null;
+        _queueFilterField = QueueFilterFields[0];
+        SetQueueFilterActive(false);
+        RefreshFilteredPlaybackQueue();
+    }
+
+    private void SetQueueFilterActive(bool active)
+    {
+        if (_hasQueueFilter == active)
+            return;
+
+        _hasQueueFilter = active;
+        OnPropertyChanged(nameof(CanReorderDisplayPlaybackQueue));
+    }
+
     public bool MoveQueueItem(int oldIndex, int newIndex)
     {
-        if (IsPersonalFmSessionActive)
+        if (IsPersonalFmSessionActive || _hasQueueFilter)
             return false;
 
         var previousUpcoming = GetUpcomingSong();
